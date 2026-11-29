@@ -61,6 +61,10 @@ PLAYERS = [
     ('Ryann Neushul', 'USA', 'NYAC', 'NYAC.png'), ('Bronte Halligan', 'AUS', 'Ekipe Orizzonte', 'Orizzonte.png'), ('Ioanna Stamatopoulou', 'GRE', 'Olympiacos', 'Olympiacos.png'),
     # women's ballot 4 (Simone van de Kraats, 2026-11-23); Ortiz, Terré, Tricha, Ausmus, Neushul, Joustra are above
     ('Jewel Roemer', 'USA', 'CN Mataró', 'Mataro.svg'),
+    # women's ballots 5-8 (Ortiz, Aquafeed24, Benczúr, van der Sloot; 2026-11-29). Clubs = 2025/26 (Players sheet)
+    ('Elena Ruiz', 'ESP', 'CN Sant Andreu', 'SantAndreu.png'), ('Paula Camús', 'ESP', 'CN Sant Andreu', 'SantAndreu.png'),
+    ('Kata Hajdú', 'HUN', 'UVSE', 'UVSE.png'), ('Kamilla Faragó', 'HUN', 'UVSE', 'UVSE.png'), ('Jordan Raney', 'USA', 'Ethnikos Piraeus', 'Ethnikos.png'),
+    ('Bente Rogge', 'NED', 'ZV De Zaan', 'DeZaan.png'), ('Ekaterina Prokofyeva', 'RUS', 'KINEF Kirishi', 'KINEF.png'),
 ]
 players = {}
 for name, nat, club, crest in PLAYERS:
@@ -144,6 +148,26 @@ jurors = [   # order = posting order (user 2026-11-22: Savić, Perrone, Doudesis
     J('stevanovic-uros', 'Uroš Stevanović', 'Radnički Kragujevac head coach', 'SRB', 19,
       {'GK': 'aguirre-unai', 'LW': 'rasovic-strahinja', 'CF': 'kakaris-konstantinos', 'RW': 'mandic-dusan', 'LD': 'argyropoulos-stylianos', 'CB': 'jaksic-nikola', 'RD': 'dedovic-nikola'}, 'RD', RL(crest='RadnickiKragujevac.png', club='Radnički Kragujevac head coach')),
 ]
+
+# 2026-11-29 batch (user's WhatsApp schedule): Mon 30 Ortiz + Aquafeed24, Tue 1 Benczúr + VLV, Wed 2 van der Sloot.
+# Positions exactly as written; Ausmus always left (user 11-29).
+jurors += [
+    J('ortiz-bea', 'Bea Ortiz', 'Total Player 2024', 'ESP', 20,
+      {'GK': 'terre-martina', 'LW': 'ausmus-emily', 'CF': 'camus-paula', 'RW': 'andrews-abby', 'LD': 'ruiz-elena', 'CB': 'fattal-rachel', 'RD': 'keszthelyi-rita'}, 'LW', RL('ESP', 'Total Player 2024'), a='w'),
+    J('benczur-marton', 'Márton Benczúr', 'UVSE head coach', 'HUN', 22,
+      {'GK': 'terre-martina', 'LW': 'ausmus-emily', 'CF': 'kearns-tilly', 'RW': 'farago-kamilla', 'LD': 'ruiz-elena', 'CB': 'raney-jordan', 'RD': 'hajdu-kata'}, 'LW', RL(crest='UVSE.png', club='UVSE head coach'), a='w'),
+    J('van-der-sloot-sabrina', 'Sabrina van der Sloot', 'Netherlands captain', 'NED', 24,
+      {'GK': 'terre-martina', 'LW': 'ausmus-emily', 'CF': 'joustra-kitty-lynn', 'RW': 'van-de-kraats-simone', 'LD': 'prokofyeva-ekaterina', 'CB': 'rogge-bente', 'RD': 'ortiz-bea'}, 'LW', RL('NED', 'Netherlands captain'), a='w'),
+]
+# media outlets: the card holds the ballot(s) they voted (Aquafeed24 both awards, VLV men only)
+AQ_W = {'GK': 'stamatopoulou-ioanna', 'LW': 'ausmus-emily', 'CF': 'kearns-tilly', 'RW': 'andrews-abby', 'LD': 'ortiz-bea', 'CB': 'crespi-paula', 'RD': 'xenaki-eleni'}
+AQ_M = {'GK': 'aguirre-unai', 'LW': 'granados-alvaro', 'CF': 'kakaris-konstantinos', 'RW': 'mandic-dusan', 'LD': 'argyropoulos-stylianos', 'CB': 'skoumpakis-dimitrios', 'RD': 'vigvari-vince'}
+aq = J('aquafeed', 'Aquafeed24 com', 'Media', '', 21, AQ_W, 'CF', [['text', '', 'aquafeed24.com']])
+aq.update({'n': 'aquafeed24.com', 'f': 'aquafeed24.com', 'l': '', 'type': 'Media', 'a': 'w', 'ballots': [{'a': 'w', 'picks': AQ_W, 'tp': 'CF'}, {'a': 'm', 'picks': AQ_M, 'tp': 'LD'}]})
+VLV_M = {'GK': 'aguirre-unai', 'LW': 'vigvari-vince', 'CF': 'kakaris-konstantinos', 'RW': 'mandic-dusan', 'LD': 'manhercz-krisztian', 'CB': 'munarriz-alberto', 'RD': 'argyropoulos-stylianos'}
+vlv = J('vlv', 'VLV hu', 'Media', '', 23, VLV_M, 'LD', [['text', '', 'vlv.hu']])
+vlv.update({'n': 'vlv.hu', 'f': 'vlv.hu', 'l': '', 'type': 'Media', 'a': 'm'})
+jurors += [aq, vlv]
 
 # TEST media juror (preview only, user 2026-11-17): a media juror votes in both awards, so the card holds two ballots.
 # Not in the sheet and not counted in the standings.
