@@ -168,6 +168,10 @@ VLV_M = {'GK': 'aguirre-unai', 'LW': 'vigvari-vince', 'CF': 'kakaris-konstantino
 vlv = J('vlv', 'VLV hu', 'Media', '', 23, VLV_M, 'LD', [['text', '', 'vlv.hu']])
 vlv.update({'n': 'vlv.hu', 'f': 'vlv.hu', 'l': '', 'type': 'Media', 'a': 'm'})
 jurors += [aq, vlv]
+DANCE_M = {'GK': 'aguirre-unai', 'LW': 'jaksic-nikola', 'CF': 'kakaris-konstantinos', 'RW': 'mandic-dusan', 'LD': 'argyropoulos-stylianos', 'CB': 'skoumpakis-dimitrios', 'RD': 'munarriz-alberto'}
+dh = J('dance-hr', 'Dance hr', 'Media', '', 25, DANCE_M, 'RD', [['text', '', 'dance.hr']])   # Dubrovnik (Danče); men only; TP Munárriz named by the user 11-29
+dh.update({'n': 'dance.hr', 'f': 'dance.hr', 'l': '', 'type': 'Media', 'a': 'm'})
+jurors += [dh]
 
 # TEST media juror (preview only, user 2026-11-17): a media juror votes in both awards, so the card holds two ballots.
 # Not in the sheet and not counted in the standings.
