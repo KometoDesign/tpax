@@ -6,6 +6,11 @@ import csv, json, os, re, sys, unicodedata
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 HIST = '/Users/tomislav/Library/CloudStorage/GoogleDrive-tomo@kometodesign.com/My Drive/TPA X/03_Data/TPAX_Total7_History.csv'
+# launchd can't read Google Drive (macOS privacy): fall back to the local mirror (refreshed whenever Drive is readable)
+try:
+    import shutil; shutil.copy2(HIST, os.path.join(ROOT, 'tools', '_mirror', 'TPAX_Total7_History.csv'))
+except Exception:
+    HIST = os.path.join(ROOT, 'tools', '_mirror', 'TPAX_Total7_History.csv')
 IMG = os.path.join(ROOT, 'site', 'img')
 # per-file fingerprints for the page's asset URLs (?v=...): only a changed file is downloaded again.
 # Keyed by path without extension; a master's web copies (.webp, players/m|s/) share its key. Bump SALT when build_img's settings change.
@@ -113,7 +118,7 @@ jurors = [   # order = posting order (user 2026-11-22: Savić, Perrone, Doudesis
     # 2026-11-21: votes as Hungary captain (also a player in this award). Left/Right from the attacker's view; wings per the user:
     # Vigvari LW, Nagy RW; "MVP" = Argyropoulos
     J('manhercz-krisztian', 'Krisztián Manhercz', 'Hungary captain', 'HUN', 18,
-      {'GK': 'aguirre-unai', 'LW': 'vigvari-vince', 'CF': 'kakaris-konstantinos', 'RW': 'nagy-akos', 'LD': 'argyropoulos-stylianos', 'CB': 'skoumpakis-dimitrios', 'RD': 'munarriz-alberto'}, 'LD', RL('HUN', 'Hungary captain')),
+      {'GK': 'aguirre-unai', 'LW': 'vigvari-vince', 'CF': 'kakaris-konstantinos', 'RW': 'nagy-akos', 'LD': 'argyropoulos-stylianos', 'CB': 'skoumpakis-dimitrios', 'RD': 'mandic-dusan'}, 'LD', RL('HUN', 'Hungary captain')),   # 2026-11-29: juror corrected RD Munárriz -> Mandić
     # 2026-11-21: votes as captain of Greece and Olympiacos (also a player in this award); positions as written, CD = CB; MVP Kakaris
     J('genidounias-konstantinos', 'Konstantinos Genidounias', 'Greece captain', 'GRE', 13,
       {'GK': 'aguirre-unai', 'LW': 'vigvari-vince', 'CF': 'kakaris-konstantinos', 'RW': 'zalanki-gergo', 'LD': 'argyropoulos-stylianos', 'CB': 'skoumpakis-dimitrios', 'RD': 'mandic-dusan'}, 'CF', RL('GRE', 'Greece captain', 'Olympiacos.png', 'Olympiacos captain')),
