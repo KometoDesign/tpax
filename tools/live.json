@@ -1,0 +1,232 @@
+{
+ "_note": "Live state for the public page (build_data.py vote --prod). posted: juror id -> when their IG carousel went out (+ post link). h2h: game id -> date / state (next|live|result) / pa / pb / winner / story. Votes not listed here never reach the public data.",
+ "posted": {
+  "savic-dejan": {
+   "at": "2026-11-21T12:00:00+01:00",
+   "ig": "https://www.instagram.com/p/DgAEuAcIBju/"
+  },
+  "perrone-felipe": {
+   "at": "2026-11-21T18:00:00+01:00",
+   "ig": "https://www.instagram.com/p/DgAuQesjNF9/"
+  },
+  "doudesis-evangelos": {
+   "at": "2026-11-22T12:00:00+01:00",
+   "ig": "https://www.instagram.com/p/DgCphmnD05f/"
+  },
+  "tucak-ivica": {
+   "at": "2026-11-22T18:00:00+01:00",
+   "ig": "https://www.instagram.com/p/DgDS9UYlz7j/"
+  },
+  "radovic-aleksandar": {
+   "at": "2026-11-23T12:00:00+01:00",
+   "ig": "https://www.instagram.com/p/DgFWU3qFwkG/"
+  },
+  "vlachos-thodoris": {
+   "at": "2026-11-23T18:00:00+01:00",
+   "ig": "https://www.instagram.com/p/DgF4GeIF02r/"
+  },
+  "bajic-zoran": {
+   "at": "2026-11-24T12:00:00+01:00",
+   "ig": "https://www.instagram.com/p/DgHzgaSF5et/"
+  },
+  "gojkovic-vladimir": {
+   "at": "2026-11-24T18:00:00+01:00",
+   "ig": "https://www.instagram.com/p/DgIcdmjkUju/"
+  },
+  "varga-denes": {
+   "at": "2026-11-25T12:00:00+01:00",
+   "ig": "https://www.instagram.com/p/DgKYF-pjAqf/"
+  },
+  "campagna-alessandro": {
+   "at": "2026-11-25T18:00:00+01:00",
+   "ig": "https://www.instagram.com/p/DgLB91TJZez/"
+  },
+  "fatovic-elvis": {
+   "at": "2026-11-26T12:00:00+01:00",
+   "ig": "https://www.instagram.com/p/DgM8tq8EZUO/"
+  },
+  "van-de-kraats-simone": {
+   "at": "2026-11-26T18:00:00+01:00",
+   "ig": "https://www.instagram.com/p/DgNmifDl9C-/"
+  },
+  "genidounias-konstantinos": {
+   "at": "2026-11-27T12:00:00+01:00",
+   "ig": "https://www.instagram.com/p/DgPhe7lj_h7/"
+  },
+  "asic-ivan": {
+   "at": "2026-11-27T18:00:00+01:00",
+   "ig": null
+  },
+  "bijac-marko": {
+   "at": "2026-11-28T12:00:00+01:00",
+   "ig": null
+  },
+  "keszthelyi-rita": {
+   "at": "2026-11-28T18:00:00+01:00",
+   "ig": null
+  },
+  "tricha-foteini": {
+   "at": "2026-11-29T12:05:00+01:00",
+   "ig": "https://www.instagram.com/p/DgUrGN4DeT0/"
+  },
+  "manhercz-krisztian": {
+   "at": "2026-11-29T18:00:00+01:00",
+   "ig": null
+  },
+  "stevanovic-uros": {
+   "at": "2026-11-30T12:00:00+01:00",
+   "ig": null
+  },
+  "ortiz-bea": {
+   "at": "2026-11-30T18:00:00+01:00",
+   "ig": null
+  },
+  "aquafeed": {
+   "at": "2026-11-30T21:00:00+01:00",
+   "ig": null
+  },
+  "benczur-marton": {
+   "at": "2026-12-01T12:00:00+01:00",
+   "ig": null
+  },
+  "vlv": {
+   "at": "2026-12-01T18:00:00+01:00",
+   "ig": null
+  },
+  "van-der-sloot-sabrina": {
+   "at": "2026-12-02T12:00:00+01:00",
+   "ig": null
+  },
+  "dance-hr": {
+   "at": "2026-12-02T18:00:00+01:00",
+   "ig": null
+  },
+  "varga-zsolt": {
+   "at": "2026-12-03T12:00:00+01:00",
+   "ig": null
+  },
+  "martin-david": {
+   "at": "2026-12-03T18:00:00+01:00",
+   "ig": null
+  },
+  "zalanki-gergo": {
+   "at": "2026-12-04T12:00:00+01:00",
+   "ig": null
+  },
+  "mandic-dusan": {
+   "at": "2026-12-04T18:00:00+01:00",
+   "ig": null
+  },
+  "del-lungo-marco": {
+   "at": "2026-12-05T12:00:00+01:00",
+   "ig": null
+  },
+  "jaksic-nikola": {
+   "at": "2026-12-05T18:00:00+01:00",
+   "ig": null
+  },
+  "palma-david": {
+   "at": "2026-12-06T12:00:00+01:00",
+   "ig": null
+  },
+  "bovo-alessandro": {
+   "at": "2026-12-06T18:00:00+01:00",
+   "ig": null
+  },
+  "ballart-dani": {
+   "at": "2026-12-07T12:00:00+01:00",
+   "ig": null
+  },
+  "di-fulvio-francesco": {
+   "at": "2026-12-07T18:00:00+01:00",
+   "ig": null
+  }
+ },
+ "h2h": {
+  "m-qf1": {
+   "date": "2026-11-23",
+   "state": "result",
+   "pa": 41,
+   "pb": 59,
+   "winner": "m-2021"
+  },
+  "w-qf1": {
+   "date": "2026-11-24",
+   "state": "result",
+   "pa": 42,
+   "pb": 58,
+   "winner": "w-2022"
+  },
+  "m-qf2": {
+   "date": "2026-11-26",
+   "state": "result",
+   "pa": 72,
+   "pb": 28,
+   "winner": "m-2019"
+  },
+  "w-qf2": {
+   "date": "2026-11-27",
+   "state": "result",
+   "pa": 51,
+   "pb": 49,
+   "winner": "w-2020"
+  },
+  "m-qf3": {
+   "date": "2026-11-29",
+   "state": "result",
+   "pa": 64,
+   "pb": 36,
+   "winner": "m-2018"
+  },
+  "w-qf3": {
+   "date": "2026-11-30",
+   "state": "result",
+   "pa": 45,
+   "pb": 55,
+   "winner": "w-2023"
+  },
+  "m-qf4": {
+   "date": "2026-12-02",
+   "state": "result",
+   "pa": 42,
+   "pb": 58,
+   "winner": "m-2025"
+  },
+  "w-qf4": {
+   "date": "2026-12-05",
+   "state": "result",
+   "pa": 55,
+   "pb": 45,
+   "winner": "w-2021"
+  },
+  "m-sf1": {
+   "date": "2026-12-08",
+   "a": "m-2021",
+   "b": "m-2019"
+  },
+  "w-sf1": {
+   "date": "2026-12-09",
+   "a": "w-2022",
+   "b": "w-2020"
+  },
+  "m-sf2": {
+   "date": "2026-12-11",
+   "a": "m-2018",
+   "b": "m-2025"
+  },
+  "w-sf2": {
+   "date": "2026-12-12",
+   "a": "w-2023",
+   "b": "w-2021"
+  },
+  "w-f": {
+   "date": "2026-12-18"
+  },
+  "m-f": {
+   "date": "2026-12-19"
+  },
+  "m-bf": {
+   "date": "2026-12-20"
+  }
+ }
+}
