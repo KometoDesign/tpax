@@ -1057,10 +1057,12 @@
   function standings() {
     var a = S.award, rows = D.standings[a] || [];
     return '<section class="sec" id="tpx-standings" aria-labelledby="tpx-s-h"><div class="wrap stack"><h2 class="h2" id="tpx-s-h">Standings</h2>' + seg('Award', '’s award') +
-      (rows.length ? '<ol class="stand">' + rows.map(function (r) {
+      (rows.length ? '<ol class="stand"><li class="st-head" aria-hidden="true"><span></span><span></span><span></span><span class="ts">TS24<br>rating</span><span class="pt">Pts</span></li>' + rows.map(function (r) {
         var p = P(r.p);
-        return '<li><span class="rk">' + r.rank + '</span>' + photo('players', r.p, p.photo, p.n, '', false, p.fy, 's') + '<span><strong>' + flag(p.nat) + e(p.n) + '</strong><em>' + e(p.club) + ' · ' + r.votes + ' vote' + (r.votes === 1 ? '' : 's') + (r.tp ? ' · ' + r.tp + '× Total Player' : '') + '</em></span><span class="pt">' + r.pts + '</span></li>';
-      }).join('') + '</ol>' : '<div class="empty">No ' + awardWord(a) + ' standings yet.</div>') + '</div></section>';
+        // TotalScore24 average rating (2025/26), read live from the TotalScore sheet at build time (user 12-11)
+        var ts = r.ts != null ? '<span class="ts" aria-label="TotalScore24 average rating ' + r.ts.toFixed(2) + '">' + r.ts.toFixed(2) + '</span>' : '<span class="ts no" aria-label="No TotalScore24 rating">–</span>';
+        return '<li><span class="rk">' + r.rank + '</span>' + photo('players', r.p, p.photo, p.n, '', false, p.fy, 's') + '<span><strong>' + flag(p.nat) + e(p.n) + '</strong><em>' + e(p.club) + ' · ' + r.votes + ' vote' + (r.votes === 1 ? '' : 's') + (r.tp ? ' · ' + r.tp + '× Total Player' : '') + '</em></span>' + ts + '<span class="pt">' + r.pts + '</span></li>';
+      }).join('') + '</ol><p class="st-note">TotalScore24 average rating · ' + (a === 'w' ? 'national team games only: European Championship and World Cup 2026' : '2025/26 European club competitions, European Championship and World Cup 2026') + '</p>' : '<div class="empty">No ' + awardWord(a) + ' standings yet.</div>') + '</div></section>';
   }
 
   // ------------------------------------------------------------------ render + events

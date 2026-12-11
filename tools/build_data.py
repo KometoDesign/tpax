@@ -72,6 +72,7 @@ PLAYERS = [
     ('Laura Aarts', 'NED', 'CN Catalunya', 'Catalunya.png'), ('Maria Myriokefalitaki', 'GRE', 'Olympiacos', 'Olympiacos.png'), ('Nona Pérez', 'ESP', 'CN Sant Andreu', 'SantAndreu.png'), ('Sofia Giustini', 'ITA', 'Rapallo Pallanuoto', 'Rapallo.png'),   # votes 32-39 (sheet Players tab)
     ('Gergő Fekete', 'HUN', 'Ferencváros', 'Ferencvaros.svg'), ('Vasiliki Plevritou', 'GRE', 'Olympiacos', 'Olympiacos.png'),   # votes 40-42
     ('Bella Markoch', 'RUS', '', ''),   # vote 45; 2025/26 club not in the sheet
+    ('Siya Yan', 'CHN', '', ''),   # vote 43 (Aznar); no photo yet, club not in the sheet
 ]
 players = {}
 for name, nat, club, crest in PLAYERS:
@@ -244,6 +245,13 @@ jurors += [
     J('granados-alvaro', 'Álvaro Granados', 'Total Player 2025', 'ESP', 51,   # the last juror (user 12-11)
       {'GK': 'aguirre-unai', 'CF': 'tahull-roger', 'CB': 'jaksic-nikola', 'LW': 'martinovic-vasilije', 'LD': 'vigvari-vince', 'RW': 'mandic-dusan', 'RD': 'munarriz-alberto'}, 'CF', RL('ESP', 'Total Player 2025')),
 ]
+# 2026-12-11: the two held women's ballots, so the results count them (they show on the public page once posted)
+jurors += [
+    J('aznar-javier', 'Javier Aznar', 'Sant Andreu head coach', 'ESP', 43,
+      {'GK': 'terre-martina', 'CF': 'joustra-kitty-lynn', 'CB': 'rogge-bente', 'LW': 'ausmus-emily', 'LD': 'yan-siya', 'RW': 'andrews-abby', 'RD': 'ortiz-bea'}, 'GK', RL(crest='SantAndreu.png', club='Sant Andreu head coach'), a='w'),
+    J('liosi-kiki', 'Kiki Liosi', 'Vouliagmeni head coach', 'GRE', 46,   # positions not confirmed yet (as in the juror data)
+      {'GK': 'terre-martina', 'CF': 'joustra-kitty-lynn', 'CB': 'raney-jordan', 'LW': 'ausmus-emily', 'LD': 'neushul-ryann', 'RW': 'andrews-abby', 'RD': 'xenaki-eleni'}, 'GK', RL(crest='Vouliagmeni.png', club='Vouliagmeni head coach'), a='w'),
+]
 # 2026-12-11: Total Waterpolo's own media ballot = vote 50, the second-to-last (Granados last)
 TW_M = {'GK': 'aguirre-unai', 'CF': 'tahull-roger', 'CB': 'jaksic-nikola', 'LW': 'argyropoulos-stylianos', 'LD': 'vernoux-thomas', 'RW': 'mandic-dusan', 'RD': 'munarriz-alberto'}
 TW_W = {'GK': 'terre-martina', 'CF': 'kearns-tilly', 'CB': 'ruiz-elena', 'LW': 'ausmus-emily', 'LD': 'tricha-foteini', 'RW': 'andrews-abby', 'RD': 'fattal-rachel'}
@@ -261,22 +269,66 @@ tj.update({'f': 'Test', 'l': 'Media Juror', 'type': 'Media', 'a': 'w', 'test': T
 jurors.append(tj)
 
 # Standings + Total 7 sheets (shown on the Results page only)
-standings = {'m': [   # from the sheet's Standings tab after 15 men's ballots (2026-11-24, Stevanović)
-    ('mandic-dusan', 1, 59, 13, 4), ('argyropoulos-stylianos', 2, 53, 11, 4), ('kakaris-konstantinos', 3, 47, 14, 1), ('aguirre-unai', 4, 39, 13, 0),
-    ('skoumpakis-dimitrios', 5, 35, 10, 1), ('manhercz-krisztian', 6, 24, 8, 0), ('munarriz-alberto', 7, 23, 6, 1), ('vigvari-vince', 8, 17, 4, 1),
-    ('sanahuja-bernat', 9, 15, 5, 0), ('jaksic-nikola', 10, 14, 3, 1), ('zalanki-gergo', 11, 12, 4, 0), ('vernoux-thomas', 12, 11, 2, 1),
-    ('nagy-akos', 13, 9, 3, 0), ('rasovic-strahinja', 13, 9, 3, 0), ('dedovic-nikola', 15, 8, 1, 1), ('glusac-milan', 16, 3, 1, 0), ('granados-alvaro', 16, 3, 1, 0),
-    ('genidounias-konstantinos', 16, 3, 1, 0), ('tzortzatos-panagiotis', 16, 3, 1, 0), ('tahull-roger', 16, 3, 1, 0)],
-    'w': [   # after 4 ballots (Doudesis, Keszthelyi, Tricha, van de Kraats; 2026-11-23)
-    ('ausmus-emily', 1, 27, 4, 3), ('neushul-ryann', 2, 11, 2, 1), ('joustra-kitty-lynn', 3, 9, 3, 0), ('tiba-panna', 4, 6, 2, 0), ('andrews-abby', 4, 6, 2, 0),
-    ('khamraeva-diana', 6, 3, 1, 0), ('xenaki-eleni', 6, 3, 1, 0), ('fattal-rachel', 6, 3, 1, 0), ('garda-krisztina', 6, 3, 1, 0),
-    ('kearns-tilly', 6, 3, 1, 0), ('neszmely-boglarka', 6, 3, 1, 0), ('van-de-kraats-simone', 6, 3, 1, 0), ('santa-stefania', 6, 3, 1, 0),
-    ('crespi-paula', 6, 3, 1, 0), ('halligan-bronte', 6, 3, 1, 0), ('stamatopoulou-ioanna', 6, 3, 1, 0),
-    ('terre-martina', 6, 3, 1, 0), ('roemer-jewel', 6, 3, 1, 0), ('tricha-foteini', 6, 3, 1, 0), ('ortiz-bea', 6, 3, 1, 0)]}
-standings = {a: [{'p': p, 'rank': r, 'pts': pts, 'votes': b, 'tp': tp} for p, r, pts, b, tp in rows] for a, rows in standings.items()}
-total7 = {'m': {'GK': 'aguirre-unai', 'LW': 'manhercz-krisztian', 'CF': 'kakaris-konstantinos', 'RW': 'mandic-dusan', 'LD': 'argyropoulos-stylianos', 'CB': 'skoumpakis-dimitrios', 'RD': 'sanahuja-bernat'},
-          'w': {'GK': 'khamraeva-diana', 'LW': 'ausmus-emily', 'CF': 'joustra-kitty-lynn', 'RW': 'xenaki-eleni', 'LD': 'fattal-rachel', 'CB': 'neushul-ryann', 'RD': 'tiba-panna'}}
-total7Leader = {'m': 'RW', 'w': 'LW'}   # 2026-11-22: Mandic (RW) leads the men's standings again
+# Standings + Total 7s, COMPUTED from every ballot in this file (2026-12-11, results work starts; was a hand-copied
+# snapshot of the sheet): 3 points per pick, +5 for the Total Player. The public page only shows them in the results phase.
+def _results(js):
+    import collections
+    pts = {'m': collections.Counter(), 'w': collections.Counter()}; votes = {'m': collections.Counter(), 'w': collections.Counter()}
+    tps = {'m': collections.Counter(), 'w': collections.Counter()}; at = {'m': collections.defaultdict(collections.Counter), 'w': collections.defaultdict(collections.Counter)}
+    for j in js:
+        if j.get('test'): continue
+        for bb in j.get('ballots') or [{'a': j['a'], 'picks': j['picks'], 'tp': j['tp']}]:
+            a = bb['a']
+            for slot, pid in bb['picks'].items():
+                bonus = 5 if slot == bb['tp'] else 0
+                pts[a][pid] += 3 + bonus; votes[a][pid] += 1; at[a][slot][pid] += 3 + bonus
+                if bonus: tps[a][pid] += 1
+    st, t7 = {}, {}
+    for a in ('m', 'w'):
+        order = sorted(pts[a], key=lambda pid: (-pts[a][pid], -tps[a][pid], -votes[a][pid], pid))
+        rows, last, rank = [], None, 0
+        for i, pid in enumerate(order):
+            if pts[a][pid] != last: rank, last = i + 1, pts[a][pid]
+            rows.append({'p': pid, 'rank': rank, 'pts': pts[a][pid], 'votes': votes[a][pid], 'tp': tps[a][pid]})
+        st[a] = rows
+        # Total 7: most points AT the position; a player who tops two positions keeps his best one and the next best
+        # at the other moves up (user 12-11: Argyropoulos LD, so Manhercz LW; the left side may still change)
+        cand = sorted(((v, slot, pid) for slot in at[a] for pid, v in at[a][slot].items()), reverse=True)
+        t, used = {}, set()
+        for v, slot, pid in cand:
+            if slot in t or pid in used: continue
+            t[slot] = pid; used.add(pid)
+        t7[a] = t
+    return st, t7
+standings, total7 = _results(jurors)
+# TotalScore24 average rating per standings row, read LIVE from the TotalScore sheet on every build (user 12-11: the
+# final standings show each player's rating; never a stale copy). Reversed name order for Chinese names; the juror-fill
+# cache only supplies spelling aliases (Mariia Makarova). Missing -> ts None (the page shows a dash) and a warning.
+def _ts_live():
+    import csv, io, subprocess, unicodedata, urllib.parse
+    norm = lambda n: ''.join(c for c in unicodedata.normalize('NFD', n.lower()) if unicodedata.category(c) != 'Mn').replace('-', ' ').strip()
+    out = {}
+    for tab in ('Svi igrači', 'Žene svi'):
+        u = 'https://docs.google.com/spreadsheets/d/1SUoBv5PkgydBCEKREisN1nQXwgjNqF7qBZ7kE0VUAQE/gviz/tq?tqx=out:csv&sheet=' + urllib.parse.quote(tab)
+        rows = list(csv.reader(io.StringIO(subprocess.run(['/usr/bin/curl', '-sfL', '--max-time', '30', u], capture_output=True, check=True).stdout.decode('utf-8'))))
+        h = rows[0]; i_n, i_a, i_g = h.index('Ime i prezime'), h.index('Avg ocjena'), h.index('Utakmice')
+        for r in rows[1:]:
+            if r[i_n].strip() and r[i_a].strip(): out[norm(r[i_n])] = (float(r[i_a]), int(float(r[i_g] or 0)))
+    return out, norm
+try:
+    _TS, _norm = _ts_live()
+except Exception as ex:
+    _TS, _norm = None, None; print('WARNING: TotalScore sheet not readable (%s): standings without ratings' % ex)
+_ALIAS = {'Maria Makarova': 'Mariia Makarova'}
+for a in standings:
+    for r in standings[a]:
+        r['ts'] = r['tsg'] = None
+        if _TS is None: continue
+        n = players[r['p']]['n']; n = _ALIAS.get(n, n)
+        hit = _TS.get(_norm(n)) or _TS.get(_norm(' '.join(n.split()[::-1])))
+        if hit: r['ts'], r['tsg'] = hit
+        elif r['rank'] <= 20: print('WARNING: no TotalScore rating for ' + n)
+total7Leader = {a: next((s for s, pid in total7[a].items() if standings[a] and pid == standings[a][0]['p']), None) for a in ('m', 'w')}
 
 # T7 Head-to-Head: the past Total 7s (03_Data/TPAX_Total7_History.csv) and the bracket (draw set 2026-11-16)
 # ring photos for the H2H field (tools/prep_t7.py): player name -> {id, photo}
@@ -368,7 +420,7 @@ h2hSample = {'m': {'id': 'm-qf1', 'pa': 58, 'pb': 42}, 'w': {'id': 'w-qf1', 'pa'
 # a sample stops once its game has a real result (2026-11-24: men's QF1 decided 41-59)
 h2hSample = {k: v for k, v in h2hSample.items() if [g for g in h2h[k] if g['id'] == v['id']][0].get('state') not in ('result', 'closed')}
 # preview only: the results opener's example winners (draft 4, approved look), shown with an Example chip until the real standings exist
-resultsSample = {'w': {'p': 'leiton-paula', 'pts': 176, 'club': 'CN Sabadell', 'crest': 'Sabadell.png'}, 'm': {'p': 'mandic-dusan', 'pts': 203}}
+resultsSample = None   # 2026-12-11: the real standings exist now (the Example chip goes)
 
 PHASE = sys.argv[1] if len(sys.argv) > 1 and not sys.argv[1].startswith('-') else 'vote'
 if PROD:
