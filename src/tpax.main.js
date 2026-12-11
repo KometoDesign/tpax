@@ -869,10 +869,14 @@
       if (!row) return '<article class="op-win op-none" aria-label="' + aw + ' Total Player: to come"><div class="op-slab"><div class="op-pic"><span class="ph" aria-hidden="true">?</span></div>' +
         '<div class="op-txt"><span class="op-fn">' + aw + ' award</span><strong class="op-ln">To come</strong></div>' + edge(a) + '</div><div class="op-neon"></div></article>';
       var p = P(row.p), club = row.club || p.club, cr = row.crest || p.crest;
-      return '<article class="op-win" aria-label="' + e(aw + ' Total Player ' + year + ': ' + p.n + ', ' + row.pts + ' points') + '"><div class="op-slab">' +
+      // in focus (hover, tap, keyboard): the plate grows a little and the photo gives way to the season card (user 12-11)
+      var ach = (D.achievements || {})[row.p] || [], who = [NATS[p.nat] || p.nat, club].filter(Boolean).join(' · ');
+      var info = '<div class="op-info" aria-hidden="true"><div><span class="op-who">' + e(who) + '<small>' + e(D.season) + ' season</small></span>' +
+        (ach.length ? '<ul>' + ach.map(function (x) { return '<li>' + e(x) + '</li>'; }).join('') + '</ul>' : '') + '</div></div>';
+      return '<article class="op-win" tabindex="0" aria-label="' + e(aw + ' Total Player ' + year + ': ' + p.n + ', ' + row.pts + ' points. ' + who + ', ' + D.season + ' season' + (ach.length ? ': ' + ach.join('; ') : '')) + '"><div class="op-slab">' +
         '<div class="op-pic">' + (p.photo ? '<img src="' + img('players/' + row.p + '.webp') + '" alt="" decoding="async" fetchpriority="high" style="object-position:50% ' + (p.fy || 40) + '%">' : '<span class="ph" aria-hidden="true">' + e(initials(p.n)) + '</span>') + '</div>' +
         '<div class="op-txt"><span class="op-ids">' + (p.nat ? '<img class="flag" src="' + img('flags/' + p.nat + '.webp') + '" alt="' + e(NATS[p.nat] || p.nat) + '" width="30" height="20">' : '') + crest(cr, club) + '</span>' +
-          '<span class="op-fn">' + e(p.f) + '</span><strong class="op-ln">' + e(p.l) + '</strong><span class="op-pts"><b data-n="' + row.pts + '">' + row.pts + '</b><span>points</span></span></div>' + edge(a) +
+          '<span class="op-fn">' + e(p.f) + '</span><strong class="op-ln">' + e(p.l) + '</strong><span class="op-pts"><b data-n="' + row.pts + '">' + row.pts + '</b><span>points</span></span>' + info + '</div>' + edge(a) +
         '</div><div class="op-neon"></div></article>';
     };
     var cards = card('w') + card('m');   // women first, as everywhere on the page
@@ -1006,7 +1010,7 @@
         })(performance.now());
       });
     }
-    function play() { played = true; t0 = performance.now(); stage.classList.add('go'); countUp(); }
+    function play() { played = true; t0 = performance.now(); stage.classList.add('go'); countUp(); setTimeout(function () { stage.classList.add('settled'); }, 3200); }   // settled: the focus changes run without the opening's delays
     function draw(now) {
       var s = played ? (now - t0) / 1000 : 0, ln = reduce ? 1 : neonAt(s), lt = reduce ? 1 : topAt(s);
       if (ln.toFixed(2) !== nv) { nv = ln.toFixed(2); stage.style.setProperty('--nv', nv); }   // only while the lights come on
@@ -1117,8 +1121,16 @@
     if (ev.key !== 'Escape') return; var big = APP.querySelector('.fnode.big');
     if (big) { big.classList.remove('big'); big.setAttribute('aria-expanded', 'false'); big.focus(); }
   });
+  APP.addEventListener('keydown', function (ev) {   // keyboard: Enter/Space on a winner plate, like a tap
+    var ow = ev.target.closest && ev.target.closest('.op-win:not(.op-none)');
+    if (ow && (ev.key === 'Enter' || ev.key === ' ')) { ev.preventDefault(); ow.click(); }
+  });
   APP.addEventListener('load', function (ev) { var t = ev.target; if (t && t.tagName === 'IMG') { t.classList.add('ok'); if (t.parentNode && t.parentNode.classList) t.parentNode.classList.add('lo'); } }, true);
   APP.addEventListener('click', function (ev) {
+    // winner plates: a tap puts one in focus (season card), a second tap or a tap elsewhere takes it out
+    var ow = ev.target.closest('.op-win:not(.op-none)');
+    Array.prototype.forEach.call(APP.querySelectorAll('.op-win.on'), function (x) { if (x !== ow) x.classList.remove('on'); });
+    if (ow) { ow.classList.toggle('on'); return; }
     // H2H field: a tapped ring grows and shows the full name; a second tap, another ring or a tap elsewhere closes it
     var fp = ev.target.closest('[data-fp]'), big = APP.querySelector('.fnode.big');
     if (big && big !== fp) { big.classList.remove('big'); big.setAttribute('aria-expanded', 'false'); }

@@ -420,6 +420,11 @@ h2hSample = {'m': {'id': 'm-qf1', 'pa': 58, 'pb': 42}, 'w': {'id': 'w-qf1', 'pa'
 # a sample stops once its game has a real result (2026-11-24: men's QF1 decided 41-59)
 h2hSample = {k: v for k, v in h2hSample.items() if [g for g in h2h[k] if g['id'] == v['id']][0].get('state') not in ('result', 'closed')}
 # preview only: the results opener's example winners (draft 4, approved look), shown with an Example chip until the real standings exist
+# the winners' 2025/26 season, shown when a winner plate is in focus (user 12-11). Every line checked against 2 sources.
+achievements = {
+    'mandic-dusan': ['European champion · Belgrade 2026', 'Euro final MVP · Euro MVP Team', 'Champions League bronze'],
+    'ausmus-emily': ['World Cup champion · Sydney 2026', 'World Cup top scorer · 11 goals', 'NCAA champion · tournament MVP', 'Cutino Award 2026'],
+}   # sources: worldaquatics.com + Wikipedia/naslovi.net (Euro), total-waterpolo.com + infostart.hu (CL); worldaquatics.com + usawaterpolo.org (WC), usctrojans.com + swimswam/Swimming World (NCAA, Cutino)
 resultsSample = None   # 2026-12-11: the real standings exist now (the Example chip goes)
 
 PHASE = sys.argv[1] if len(sys.argv) > 1 and not sys.argv[1].startswith('-') else 'vote'
@@ -441,7 +446,7 @@ import datetime
 data = {
     'v': 1, 'ah': fingerprints(), 'updated': datetime.datetime.now(datetime.timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ'), 'phase': PHASE, 'preview': not PROD,
     'edition': 'TPA X', 'season': '2025/26', 'resultsDate': '2026-12-22', 'ig': 'https://www.instagram.com/total_waterpolo/', 'igStories': 'https://www.instagram.com/stories/total_waterpolo/',   # a game's own Story link (g.story) wins over the account's Stories
-    'players': players, 'jurors': jurors, 'standings': standings, 'total7': total7, 'total7Leader': total7Leader,
+    'players': players, 'jurors': jurors, 'standings': standings, 'achievements': achievements, 'total7': total7, 'total7Leader': total7Leader,
     'crestLight': sorted(f for f in os.listdir(os.path.join(IMG, 'crests', 'light')) if not f.startswith('.') and not f.endswith('.webp')) if os.path.isdir(os.path.join(IMG, 'crests', 'light')) else [], 'h2h': h2h, 'h2hSample': h2hSample, 'resultsSample': resultsSample, 'h2hTeams': teams, 'hofFy': hofFy, 'resultsStory': None, 'h2hPool': h2hPool, 'editions': editions, 'hof': hof,
 }
 os.makedirs(os.path.join(ROOT, 'site', 'data'), exist_ok=True)
