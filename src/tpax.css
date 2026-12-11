@@ -403,8 +403,10 @@
 .sx-c.tp .hcard{border-color:var(--red);box-shadow:0 0 22px -8px rgba(255,45,85,.7)}
 .sx-id{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:start;padding:9px 6px 8px}
 .sx-txt{display:flex;flex-direction:column;gap:2px;min-width:0}
-.sx-pos{margin-top:7px;font:600 13px/1.2 var(--sans);color:#fff}
-.sx-tpw{display:flex;margin-top:6px}
+.sx-pos{display:flex;flex-direction:column;gap:5px;margin-top:8px}
+.sx-pos small{font:700 10px/1 var(--sans);letter-spacing:.08em;text-transform:uppercase;color:#aeb2b8}
+.sx-pills{display:flex;flex-wrap:wrap;gap:4px}
+.sx-pp{padding:4px 8px 3px;border-radius:999px;background:#fff;color:var(--ink);font:700 10px/1.1 var(--sans);letter-spacing:.08em;text-transform:uppercase}
 .sx-tpt{padding:4px 8px 3px;border-radius:999px;background:var(--red);color:#fff;font:700 10px/1.1 var(--sans);letter-spacing:.08em;text-transform:uppercase}
 .sx-fn{font:600 13px/1.1 var(--sans);color:#d5d8dc;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .sx-id strong{font:800 22px/.95 var(--cond);text-transform:uppercase;overflow-wrap:anywhere}
