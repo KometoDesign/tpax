@@ -1175,7 +1175,8 @@
       var p = P(r.p);
       var ts = r.ts != null ? '<span class="ts" aria-label="TotalScore24 average rating ' + r.ts.toFixed(2) + '">' + r.ts.toFixed(2) + '</span>' : '<span class="ts no" aria-label="No TotalScore24 rating">–</span>';
       return '<li class="' + (i >= TOP ? 'more' : '') + (r.rank === 1 ? ' lead' : '') + '" tabindex="0" data-sp="' + e(r.p) + '" aria-expanded="false"><span class="rk">' + r.rank + '</span>' + photo('players', r.p, p.photo, p.n, '', false, p.fy, 's') +
-        '<span class="nm"><strong>' + e(p.n) + '</strong><em>' + r.votes + ' vote' + (r.votes === 1 ? '' : 's') + (r.tp ? ' · ' + r.tp + '× <span class="lg">Total Player</span><abbr class="sm" title="Total Player">TP</abbr>' : '') + '</em></span>' +
+        '<span class="nm"><strong>' + e(p.n) + '</strong><em>' + r.votes + ' vote' + (r.votes === 1 ? '' : 's') + (r.tp ? ' · ' + r.tp + '× <span class="lg">Total Player</span><abbr class="sm" title="Total Player">TP</abbr>' : '') + '</em>' +
+          '<span class="nc"><span>' + e(NATS[p.nat] || p.nat || '') + '</span>' + (p.club ? '<span>' + e(p.club) + '</span>' : '') + '</span></span>' +   // an opened row only: nation · club (user 12-11)
         '<span class="ids">' + flag(p.nat) + crest(p.crest, p.club) + '</span>' + ts + '<span class="pt">' + r.pts + '</span></li>';
     };
     return '<section class="sec" id="tpx-standings" aria-labelledby="tpx-s-h"><div class="wrap stack"><h2 class="h2" id="tpx-s-h">Standings</h2>' + seg('Award', '’s award') +
@@ -1189,7 +1190,7 @@
   var SLOTNAME = { GK: 'Goalkeeper', LW: 'Left wing', CF: 'Centre forward', RW: 'Right wing', LD: 'Left driver', CB: 'Centre back', RD: 'Right driver' };
   function standDetail(pid, a) {
     var p = P(pid), who = [], tps = 0;
-    live(a).forEach(function (j) {
+    live(a).filter(function (j) { return !j.test; }).forEach(function (j) {   // the staging test card is not a real vote (it made 26 votes read as 27 jurors)
       var bs = j.ballots ? j.ballots.filter(function (b) { return b.a === a; }) : [{ a: j.a, picks: j.picks, tp: j.tp }];
       bs.forEach(function (b) {
         var slot = null; SLOTS.forEach(function (s) { if (b.picks[s] === pid) slot = s; });
