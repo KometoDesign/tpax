@@ -562,14 +562,15 @@
   }
   // results (user 12-11): the two winning Total 7s, big, above the fixtures: the line-up on the field, the road to the title
   function champs() {
-    var cs = ['w', 'm'].map(champion).filter(Boolean); if (!cs.length) return '';
-    var RN = { qf: 'Quarter-final', sf: 'Semi-final', f: 'Final', bf: 'Bonus final' };
+    var cs = [champion(S.award)].filter(Boolean); if (!cs.length) return '';   // only the active tab's champion (user 12-11)
+    // every road cell has the same rows (round on two lines, opponent, Timeless line, share, bar), so they all line up (user 12-11)
+    var RN = { qf: 'Quarter-<br>final', sf: 'Semi-<br>final', f: 'Final', bf: 'Bonus<br>final' };
     return '<div class="champs" role="group" aria-label="The Head-to-Head champions">' + cs.map(function (c) {
       var T = c.T, tp = T.line.filter(function (p) { return p.tp; })[0], kind = /Timeless/i.test(T.label) ? 'Timeless 7' : 'Total 7';
       var who = (c.a === 'w' ? 'Women' : 'Men');
       var road = c.path.map(function (g) {
         var me = g.a === c.k, o = team(me ? g.b : g.a), mine = me ? g.pa : g.pb;
-        return '<li class="cp' + (g.ph ? ' ph' : '') + '"><span class="cp-r">' + RN[g.round] + '</span><span class="cp-o">v ' + e(o.year) + (/Timeless/i.test(o.label) ? '<small>Timeless</small>' : '') + '</span>' +
+        return '<li class="cp' + (g.ph ? ' ph' : '') + '"><span class="cp-r">' + RN[g.round] + '</span><span class="cp-o">v ' + e(o.year) + '</span><span class="cp-t">' + (/Timeless/i.test(o.label) ? 'Timeless' : '') + '</span>' +
           '<b>' + mine + '<small>%</small></b><span class="cp-s" aria-hidden="true"><i style="width:' + mine + '%"></i></span></li>';
       }).join('');
       return '<article class="champ" aria-label="' + e(who + '’s champion: the ' + kind + ' of ' + T.year) + '">' + (c.ph ? '<span class="ex">Placeholder · dashed = imaginary result</span>' : '') +
@@ -582,6 +583,7 @@
     var a = S.award, games = h2hGames(a), pool = D.h2hPool[a] || [], X = D.preview && D.h2hSample && D.h2hSample[a];
     if (S.oa) S.open = autoGame(games, X);
     var rounds = [['qf', 'Quarter-finals'], ['sf', 'Semi-finals'], ['f', 'Final'], ['bf', 'Bonus final · v the 2020 Timeless 7']];
+    if (phase() === 'results') rounds.reverse();   // results (user 12-11): the final on top, the quarter-finals at the bottom
     var yl = function (T) { return e(T.year) + (/Timeless/i.test(T.label) ? '<small>Timeless</small>' : ''); };
     var body = rounds.map(function (r) {
       var gs = games.filter(function (g) { return g.round === r[0]; }); if (!gs.length) return '';
@@ -618,9 +620,8 @@
     return '<section class="addon" id="tpx-h2h" aria-labelledby="tpx-h2h-h"><div class="wrap"><div class="paper">' +
       '<div class="chips"><span class="chip-red">Add-on</span><span class="chip-ink">TPA X</span></div>' +
       '<h2 class="h2" id="tpx-h2h-h">T7<br>Head-to-Head</h2>' +
-      (ch ? '<p class="lede">The great Total 7s of the past faced off in our Instagram Stories. You picked the champions.</p>' + ch
-        : '<p class="lede">The great Total 7s of the past face off. You pick the winners in our Instagram Stories.</p>') +
-      seg('Award') + '<span class="eyebrow" style="color:#4a4d52">In the draw</span>' + teamsLine + body +
+      (ch ? '<p class="lede">The great Total 7s of the past faced off in our Instagram Stories. You picked the champions.</p>' + seg('Award') + ch
+        : '<p class="lede">The great Total 7s of the past face off. You pick the winners in our Instagram Stories.</p>' + seg('Award')) + '<span class="eyebrow" style="color:#4a4d52">In the draw</span>' + teamsLine + body +
       '</div></div></section>';
   }
   function teamPanel(k) {

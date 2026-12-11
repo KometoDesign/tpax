@@ -877,7 +877,7 @@ sup.ast{margin-left:1px;font-size:.95em;font-weight:700;line-height:0;color:#ff4
 @media (max-width:599px){.reel{margin-left:-18px;margin-right:-18px;padding-left:4px;padding-right:4px}.reel.tight{padding-left:4px;padding-right:4px}}
 
 /* ---------- H2H champions (results, user 12-11): the two winning Total 7s above the fixtures ---------- */
-.champs{display:grid;gap:22px;margin:6px 0 10px}
+.champs{display:grid;gap:22px;margin:0 0 10px}
 .champ{position:relative;background:var(--ink);color:#fff;padding:20px 14px 16px;display:grid;gap:14px;box-shadow:8px 8px 0 var(--red)}
 .champ > .ex{left:12px}
 .ch-h{display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:12px;align-items:end}
@@ -890,11 +890,11 @@ sup.ast{margin-left:1px;font-size:.95em;font-weight:700;line-height:0;color:#ff4
 .half.ch .fnode .ring{border-color:var(--red)}
 .half.ch .fnode .ring i{background:var(--red);color:#fff}
 .ch-road{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(0,1fr));gap:6px}
-.cp{display:flex;flex-direction:column;gap:5px;min-width:0;padding:8px 8px 9px;background:#16171a}
+.cp{display:grid;grid-template-rows:auto auto auto auto auto;row-gap:5px;align-content:start;min-width:0;padding:8px 8px 9px;background:#16171a}
 .cp.ph{outline:1px dashed rgba(255,243,166,.75);outline-offset:-1px}
-.cp-r{min-height:2.2em;font:700 9.5px/1.1 var(--sans);letter-spacing:.06em;text-transform:uppercase;color:#9aa0a6}
-.cp-o{flex:1 0 auto;font:700 15px/1 var(--cond);letter-spacing:.02em;text-transform:uppercase;white-space:nowrap}
-.cp-o small{display:block;margin-top:2px;font:600 9.5px/1 var(--sans);letter-spacing:.04em;color:#9aa0a6}
+.cp-r{height:2.2em;overflow:hidden;font:700 9.5px/1.1 var(--sans);letter-spacing:.06em;text-transform:uppercase;color:#9aa0a6}
+.cp-o{font:700 15px/1 var(--cond);letter-spacing:.02em;text-transform:uppercase;white-space:nowrap}
+.cp-t{height:1em;margin-top:-3px;font:600 9.5px/1 var(--sans);letter-spacing:.04em;text-transform:uppercase;color:#9aa0a6;white-space:nowrap}   /* empty unless the opponent is a Timeless 7: holds the row */
 .cp > b{font:italic 800 26px/.9 var(--cond);color:#fff}
 .cp > b small{font-size:.55em}
 .cp-s{height:4px;background:#2c2e33;border-radius:2px;overflow:hidden}.cp-s i{display:block;height:100%;background:var(--red)}
