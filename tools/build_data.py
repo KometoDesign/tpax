@@ -259,14 +259,6 @@ tw = J('totalwaterpolo', 'Total Waterpolo', 'Media', '', 50, TW_M, 'LW', [['text
 tw.update({'n': 'Total Waterpolo', 'f': 'Total', 'l': 'Waterpolo', 'type': 'Media', 'a': 'm', 'ballots': [{'a': 'm', 'picks': TW_M, 'tp': 'LW'}, {'a': 'w', 'picks': TW_W, 'tp': 'LW'}]})
 jurors += [tw]
 jurors.sort(key=lambda q: q['order'])   # posting order
-# TEST media juror (preview only, user 2026-11-17): a media juror votes in both awards, so the card holds two ballots.
-# Not in the sheet and not counted in the standings.
-TEST_W = {'GK': 'terre-martina', 'LW': 'ausmus-emily', 'CF': 'leiton-paula', 'RW': 'van-de-kraats-simone', 'LD': 'keszthelyi-rita', 'CB': 'tricha-foteini', 'RD': 'ortiz-bea'}
-TEST_M = {'GK': 'glusac-milan', 'LW': 'granados-alvaro', 'CF': 'kakaris-konstantinos', 'RW': 'zalanki-gergo', 'LD': 'vernoux-thomas', 'CB': 'argyropoulos-stylianos', 'RD': 'genidounias-konstantinos'}
-tj = J('test-media-juror', 'Test Media Juror', 'Media juror', '', 20, TEST_W, 'CF', [['text', '', 'Media juror · test card, both ballots']])
-tj.update({'f': 'Test', 'l': 'Media Juror', 'type': 'Media', 'a': 'w', 'test': True,
-           'ballots': [{'a': 'w', 'picks': TEST_W, 'tp': 'CF'}, {'a': 'm', 'picks': TEST_M, 'tp': 'RW'}]})
-jurors.append(tj)
 
 # Standings + Total 7 sheets (shown on the Results page only)
 # Standings + Total 7s, COMPUTED from every ballot in this file (2026-12-11, results work starts; was a hand-copied
