@@ -1107,8 +1107,9 @@
         var role = L.map(function (l) { return e((l[2] || '').replace(/\*$/, '')); }).filter(Boolean).join(' · ');
         return '<li class="sx-c' + (w.tp ? ' tp' : '') + '"><article class="hcard glass" aria-label="' + e(j.n + ': ' + (SLOTNAME[w.slot] || w.slot) + (w.tp ? ', Total Player' : '')) + '">' +
           '<span class="hc-frame">' + photo('jurors', j.id, j.photo, j.n, 'hc-ph', false, j.fy) + '</span>' +
-          '<span class="sx-id"><span class="sx-txt"><span class="sx-pos">' + (w.tp ? '<span class="sx-tpt">Total Player</span>' : '') + e(SLOTNAME[w.slot] || w.slot) + '</span>' +
+          '<span class="sx-id"><span class="sx-txt">' +
             (j.f && j.l ? '<span class="sx-fn">' + e(j.f) + '</span><strong>' + e(j.l) + '</strong>' : '<strong>' + e(j.n) + '</strong>') +
+            '<span class="sx-pos">' + (w.tp ? '<span class="sx-tpt">Total Player</span>' : '') + e(SLOTNAME[w.slot] || w.slot) + '</span>' +   // below the name (user 12-11)
             '<span class="sx-role">' + role + '</span></span><span class="sx-ico">' + ico + '</span></span></article></li>';
     }).join('');
     var pic = p.photo ? '<img src="' + img('players/' + pid + '.webp') + '" alt="" decoding="async" style="object-position:50% ' + (p.fy || 30) + '%">' : '<span class="ph" aria-hidden="true">' + e(initials(p.n)) + '</span>';

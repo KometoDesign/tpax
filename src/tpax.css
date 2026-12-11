@@ -403,15 +403,15 @@
 .sx-c.tp .hcard{border-color:var(--red);box-shadow:0 0 22px -8px rgba(255,45,85,.7)}
 .sx-id{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:start;padding:9px 6px 8px}
 .sx-txt{display:flex;flex-direction:column;gap:2px;min-width:0}
-.sx-pos{display:flex;flex-wrap:wrap;align-items:center;gap:5px;margin-bottom:3px;font:700 12px/1.1 var(--sans);letter-spacing:.06em;text-transform:uppercase;color:#ff4d68}
+.sx-pos{display:flex;flex-wrap:wrap;align-items:center;gap:5px;margin-top:5px;font:700 12px/1.1 var(--sans);letter-spacing:.06em;text-transform:uppercase;color:#ff4d68}
 .sx-tpt{padding:3px 7px 2px;border-radius:999px;background:var(--red);color:#fff;font:700 10px/1.1 var(--sans);letter-spacing:.06em}
 .sx-fn{font:600 13px/1.1 var(--sans);color:#d5d8dc;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .sx-id strong{font:800 22px/.95 var(--cond);text-transform:uppercase;overflow-wrap:anywhere}
 .sx-role{margin-top:4px;font-size:12px;line-height:1.2;color:#aeb2b8}
 .sx-ico{display:flex;flex-direction:column;align-items:center;gap:6px;padding-top:2px}
-.sx-ico .flag{width:34px;height:auto;aspect-ratio:3/2;box-shadow:0 0 0 1px rgba(255,255,255,.45)}
-.sx-ico .crest{width:34px;height:34px;object-fit:contain}
-.sx-ico .sx-badge{width:36px;height:auto}
+.sx-ico .flag{width:27px;height:auto;aspect-ratio:3/2;box-shadow:0 0 0 1px rgba(255,255,255,.45)}
+.sx-ico .crest{width:27px;height:27px;object-fit:contain}
+.sx-ico .sx-badge{width:29px;height:auto}
 @media (min-width:600px){
   .sx-in{flex-direction:row;align-items:stretch;gap:20px}
   .sx-pic{flex:0 0 320px;height:400px;min-height:0}
