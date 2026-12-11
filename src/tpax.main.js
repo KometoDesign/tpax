@@ -1125,10 +1125,21 @@
     Array.prototype.forEach.call(APP.querySelectorAll('.stand li.open'), function (x) { if (x !== li) { x.classList.remove('open'); x.setAttribute('aria-expanded', 'false'); } });
     if (open && !li.querySelector('.sx')) li.insertAdjacentHTML('beforeend', standDetail(li.getAttribute('data-sp'), S.award));
     li.classList.toggle('open', open); li.setAttribute('aria-expanded', String(open));
-    if (open) setTimeout(function () {   // bring the opened row up under the jump bar
-      var navH = (APP.querySelector('.nav') || { offsetHeight: 0 }).offsetHeight, dy = li.getBoundingClientRect().top - OPT.offset - navH - 8;
-      if (Math.abs(dy) > 2) glideScroll(dy, 420);
-    }, 60);
+    if (open) {
+      var sx = li.querySelector('.sx'), row = li.querySelector('.sx-row'), navH = (APP.querySelector('.nav') || { offsetHeight: 0 }).offsetHeight;
+      // phones: the opened row fits the screen with a strip of the rows above and below still showing (user 12-11):
+      // the photo takes whatever height the rest leaves
+      if (window.innerWidth < 600 && sx) {
+        var peek = 44, head = li.offsetHeight - (sx.offsetHeight || 0), inner = sx.querySelector('.sx-in'), pic = sx.querySelector('.sx-pic');
+        var rest = head + inner.scrollHeight - pic.offsetHeight + 20;   // everything but the photo, the open padding included
+        li.style.setProperty('--sxr', Math.round(OPT.offset + navH + 2 * peek + rest) + 'px');
+      }
+      if (row && !row._f) { row._f = 1; row.addEventListener('scroll', function () { li.style.setProperty('--sxf', row.scrollLeft + row.clientWidth >= row.scrollWidth - 4 ? 0 : 1); }, { passive: true }); }
+      setTimeout(function () {   // bring the opened row up under the jump bar, the row above still peeking in
+        var dy = li.getBoundingClientRect().top - OPT.offset - navH - (window.innerWidth < 600 ? 44 : 8);
+        if (Math.abs(dy) > 2) glideScroll(dy, 420);
+      }, 60);
+    }
   }
 
   // ------------------------------------------------------------------ render + events
