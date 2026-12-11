@@ -428,6 +428,10 @@ achievements = {
 resultsSample = None   # 2026-12-11: the real standings exist now (the Example chip goes)
 
 PHASE = sys.argv[1] if len(sys.argv) > 1 and not sys.argv[1].startswith('-') else 'vote'
+# GUARD (user 2026-12-11): the results page goes public only after a double confirmation in chat (user asks, Claude asks
+# back, user confirms). A public build in any phase but 'vote' needs the unlock file, created only after that confirmation.
+if PROD and PHASE != 'vote' and not os.path.exists(os.path.join(os.path.dirname(os.path.abspath(__file__)), '.results_go_live_confirmed')):
+    sys.exit('BLOCKED: public build in phase %r needs the double confirmation (tools/.results_go_live_confirmed)' % PHASE)
 if PROD:
     posted = LIVE.get('posted', {})
     jurors = [j for j in jurors if not j.get('test') and j['id'] in posted]
