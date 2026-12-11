@@ -460,7 +460,9 @@
       var t = '<div class="tile' + (tp ? ' tp' : '') + '">' + photo('players', pid, p.photo, p.n, '', !!compact, compact ? p.fy : 0, 'm') + '<div class="shade"></div>' +
         (tp ? '<span class="tag">' + e(tag || 'Total Player') + '</span>' : '') + (bx ? '<div class="tfoot">' : '') +
         '<div class="meta"><span class="ids">' + tip(flag(p.nat), NATS[p.nat] || p.nat) + tip(crest(p.crest, p.club), p.club) + '</span>' +
-        '<span class="plate"><i>' + slot + '</i><b>' + e(p.l) + '</b></span></div>' + (bx ? '</div>' : '') + '</div>';
+        '<span class="plate"><i>' + slot + '</i><b>' + e(p.l) + '</b></span>' +
+        (bx ? '<span class="tsub">' + e([NATS[p.nat] || p.nat, p.club].filter(Boolean).join(' · ')) + '</span>' : '') +   // grown tile only: nation · club
+        '</div>' + (bx ? '</div>' : '') + '</div>';
       // results Total 7s (user 12-11): a tile opens downwards to show the bench, the next two best at that position
       return bench && bench[slot] ? '<div class="tcell" tabindex="0" role="button" aria-expanded="false" data-t7b="' + slot + '" aria-label="' + e(p.n + ', ' + (SLOTNAME[slot] || slot) + ': show the next best') + '">' + t + '</div>' : t;
     };

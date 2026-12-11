@@ -240,6 +240,15 @@
 .tcell .shade{transition:opacity .4s ease}
 .tcell.open .shade{opacity:0}
 .form.bx.nofx,.form.bx.nofx .bn,.form.bx.nofx .photo{transition:none !important}
+/* grown tile (user 12-11): flag + crest on the right, the name a size up, nation · club in small letters under it */
+.tile .tsub{display:none}
+.tcell.open .meta{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:8px;row-gap:3px;align-items:center}
+.tcell.open .meta .plate{grid-column:1;grid-row:1;font-size:15px}
+.tcell.open .meta .plate i,.tcell.open .meta .plate b{padding:4px 5px 3px}
+.tcell.open .meta .tsub{display:block;grid-column:1;grid-row:2;font:600 10px/1.2 var(--sans);color:#d3d6da;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tcell.open .meta .ids{grid-column:2;grid-row:1 / span 2;gap:6px}
+.tcell.open .meta .ids .flag{width:24px;height:16px}.tcell.open .meta .ids .crest{width:20px;height:20px}
+@media (min-width:600px){.tcell.open .meta .plate{font-size:20px}.tcell.open .meta .tsub{font-size:12px}.tcell.open .meta .ids .flag{width:30px;height:20px}.tcell.open .meta .ids .crest{width:26px;height:26px}}
 .tile.tp .bn .photo{background:#111}.tile.tp .bn .photo img{mix-blend-mode:normal;filter:grayscale(1) contrast(1.12) brightness(.96)}
 /* the tiles that gave way keep only their position tag; the labels shrink with their column */
 .form.grow .tcell:not(.open) .ids,.form.grow .tcell:not(.open) .plate b{opacity:0;width:0;padding:0;overflow:hidden}
