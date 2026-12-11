@@ -985,7 +985,11 @@
     }
     function measure() {
       if (!stage.isConnected) return;
+      // a winner card in focus extends downwards: the stage, the fog and the lights stay exactly as they are (user 12-11: no flicker, no resize)
+      if (stage.querySelector('.op-win.on,.op-win:focus-visible,.op-win:hover')) return;
+      var pair = stage.querySelector('.op-pair'); if (pair) pair.style.height = '';
       fit();
+      if (pair) pair.style.height = pair.offsetHeight + 'px';   // fixed, so a card that extends overflows instead of moving the page
       var r = stage.getBoundingClientRect(), wins = stage.querySelectorAll('.op-win'), neon = stage.querySelector('.op-neon'), slab = stage.querySelector('.op-slab');
       if (!r.width || !slab || !neon) return;
       geo.cx = Array.prototype.map.call(wins, function (w) { var b = w.getBoundingClientRect(); return (b.left + b.width / 2 - r.left) / r.width; });

@@ -662,6 +662,7 @@ sup.ast{margin-left:1px;font-size:.95em;font-weight:700;line-height:0;color:#ff4
 .op-win{cursor:pointer;-webkit-tap-highlight-color:transparent;outline:0}
 .op-win.op-none{cursor:default}
 .op-pair:has(.op-win.on),.op-pair:has(.op-win:focus-visible){align-items:flex-start}
+.op-pair{position:relative;z-index:2}
 .op-slab{transition:box-shadow .45s var(--ease)}
 .op-pts b,.op-pts span{transition:font-size .45s var(--ease)}
 .op-info{display:grid;grid-template-rows:0fr;opacity:0;transition:grid-template-rows .5s var(--ease),opacity .35s var(--ease)}
