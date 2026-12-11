@@ -940,6 +940,9 @@ sup.ast{margin-left:1px;font-size:.95em;font-weight:700;line-height:0;color:#ff4
 @media (max-width:599px){
   .stand > li:not(.open){grid-template-columns:26px 40px minmax(0,1fr) auto 0 42px}
   .stand > li:not(.open) > .ts{width:0;overflow:hidden;visibility:hidden}
-  .stand > li.open{grid-template-columns:26px 64px minmax(0,1fr) auto 40px 42px}
+  .stand > li.open{grid-template-columns:26px 64px minmax(0,1fr) auto 0 42px}
+  /* opened row: the rating sits under the points, in the points column (user 12-11) */
+  .stand > li.open > .pt{grid-column:6;grid-row:1}
+  .stand > li.open > .ts{grid-column:6;grid-row:1;justify-self:end;text-align:right;margin-top:46px}
   .stand > li.open > .ts::after{content:"TS24\A rating";display:block;margin-top:4px;white-space:pre;font:700 8px/1.15 var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
 }
