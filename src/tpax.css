@@ -342,7 +342,7 @@
 /* results */
 .stand{list-style:none;margin:0;padding:0}
 .stand li{display:grid;grid-template-columns:26px 40px minmax(0,1fr) auto 36px 42px;gap:8px;align-items:center;min-height:60px;border-top:1px solid var(--line);
-  position:relative;transform-origin:50% 50%;transition:transform .3s var(--ease,ease),opacity .3s ease,background-color .3s ease,box-shadow .3s ease;outline:0}
+  position:relative;transform-origin:50% 50%;transition:transform .3s var(--ease,ease),opacity .3s ease,background .3s ease,box-shadow .3s ease,min-height .3s var(--ease,ease);outline:0}
 .stand .ts{font:700 17px/1 var(--cond);color:#cfd3d8;text-align:right;font-variant-numeric:tabular-nums}
 .stand .ts.no{color:#5d6168}
 .stand .pt{text-align:right}
@@ -364,7 +364,21 @@
   .stand li:not(.st-head):hover{transform:scale(1.035);z-index:1;background:#1b1c20;box-shadow:0 10px 30px -12px rgba(0,0,0,.8),inset 3px 0 0 var(--red)}
   .stand:has(li:not(.st-head):hover) li:not(.st-head):not(:hover){opacity:.45}
 }
-@media (prefers-reduced-motion:reduce){.stand li{transition:none}}
+/* the leader: highlighted in red (user 12-11) */
+.stand li.lead{background:linear-gradient(90deg,rgba(225,25,55,.42),rgba(225,25,55,.14) 70%,rgba(225,25,55,.08));box-shadow:inset 3px 0 0 var(--red)}
+.stand li.lead .rk{color:#ff8fa3}
+.stand li.lead .pt{color:#fff;text-shadow:0 0 14px rgba(255,45,85,.9)}
+/* in focus the row also gets 20% taller and the photo shows more of the player */
+.stand li:not(.st-head) .photo{transition:height .3s var(--ease,ease),width .3s var(--ease,ease)}
+.stand li:not(.st-head).on,.stand li:not(.st-head):focus-visible{min-height:72px}
+.stand li:not(.st-head).on .photo,.stand li:not(.st-head):focus-visible .photo{height:62px}
+.stand li.lead:not(.st-head).on,.stand li.lead:not(.st-head):focus-visible{background:linear-gradient(90deg,rgba(225,25,55,.55),rgba(225,25,55,.2) 70%,rgba(225,25,55,.12))}
+@media (hover:hover) and (pointer:fine){
+  .stand li:not(.st-head):hover{min-height:72px}
+  .stand li:not(.st-head):hover .photo{height:62px}
+  .stand li.lead:not(.st-head):hover{background:linear-gradient(90deg,rgba(225,25,55,.55),rgba(225,25,55,.2) 70%,rgba(225,25,55,.12))}
+}
+@media (prefers-reduced-motion:reduce){.stand li,.stand li .photo{transition:none}}
 .st-all{align-self:flex-start;margin-top:4px;padding:11px 18px;border:1px solid rgba(255,255,255,.35);background:transparent;color:#fff;font:700 13px/1 var(--sans);letter-spacing:.08em;text-transform:uppercase;cursor:pointer}
 .st-all:hover{background:#fff;color:var(--ink)}
 .st-note{margin:6px 0 0;font-size:12px;color:var(--muted)}

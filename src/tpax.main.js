@@ -1073,7 +1073,7 @@
     var li = function (r, i) {
       var p = P(r.p);
       var ts = r.ts != null ? '<span class="ts" aria-label="TotalScore24 average rating ' + r.ts.toFixed(2) + '">' + r.ts.toFixed(2) + '</span>' : '<span class="ts no" aria-label="No TotalScore24 rating">–</span>';
-      return '<li' + (i >= TOP ? ' class="more"' : '') + ' tabindex="0"><span class="rk">' + r.rank + '</span>' + photo('players', r.p, p.photo, p.n, '', false, p.fy, 's') +
+      return '<li class="' + (i >= TOP ? 'more' : '') + (r.rank === 1 ? ' lead' : '') + '" tabindex="0"><span class="rk">' + r.rank + '</span>' + photo('players', r.p, p.photo, p.n, '', false, p.fy, 's') +
         '<span class="nm"><strong>' + e(p.n) + '</strong><em>' + r.votes + ' vote' + (r.votes === 1 ? '' : 's') + (r.tp ? ' · ' + r.tp + '× <span class="lg">Total Player</span><abbr class="sm" title="Total Player">TP</abbr>' : '') + '</em></span>' +
         '<span class="ids">' + flag(p.nat) + crest(p.crest, p.club) + '</span>' + ts + '<span class="pt">' + r.pts + '</span></li>';
     };
