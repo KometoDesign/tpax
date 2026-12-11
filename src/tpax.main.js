@@ -88,7 +88,7 @@
   // ------------------------------------------------------------------ sections
   function nav() {
     var items = phase() === 'results'
-      ? [['winners', 'Winners'], ['total7', 'Total 7s'], ['standings', 'Standings'], ['jury', 'All votes'], ['how', 'How it works'], ['legacy', 'Legacy'], ['h2h', 'T7 H2H']]
+      ? [['winners', 'Winners'], ['standings', 'Standings'], ['total7', 'Total 7s'], ['jury', 'All votes'], ['how', 'How it works'], ['legacy', 'Legacy'], ['h2h', 'T7 H2H']]
       : [['votes', 'Votes'], ['how', 'How it works'], ['legacy', 'Legacy'], ['h2h', 'T7 H2H']];
     return '<nav class="nav" aria-label="On this page"><div class="wrap"><a class="nav-logo" href="#tpx-' + items[0][0] + '" data-go="' + items[0][0] + '" aria-label="TPA X, back to the top"><img src="' + img('badge_outline.png') + '" alt="" width="39" height="34"></a>' +
       '<div class="nav-links">' + items.map(function (it, i) {
@@ -1066,22 +1066,28 @@
     return '<section class="sec" id="tpx-total7" aria-labelledby="tpx-t7-h"><div class="wrap stack"><h2 class="h2" id="tpx-t7-h">The Total 7s</h2>' + seg('Award', '’s award') +
       '<div style="max-width:560px">' + body + '</div><span style="font-size:13px;color:#9aa0a6">Season ' + e(D.season) + '</span></div></section>';
   }
+  // the ranking list, right after the winners (user 12-11): top 10, then "Show all" for every named player; flag + crest on the
+  // right before the scores; a row under the pointer (or tapped) grows and the others step back
   function standings() {
-    var a = S.award, rows = D.standings[a] || [];
+    var a = S.award, rows = D.standings[a] || [], TOP = 10;
+    var li = function (r, i) {
+      var p = P(r.p);
+      var ts = r.ts != null ? '<span class="ts" aria-label="TotalScore24 average rating ' + r.ts.toFixed(2) + '">' + r.ts.toFixed(2) + '</span>' : '<span class="ts no" aria-label="No TotalScore24 rating">–</span>';
+      return '<li' + (i >= TOP ? ' class="more"' : '') + ' tabindex="0"><span class="rk">' + r.rank + '</span>' + photo('players', r.p, p.photo, p.n, '', false, p.fy, 's') +
+        '<span class="nm"><strong>' + e(p.n) + '</strong><em>' + r.votes + ' vote' + (r.votes === 1 ? '' : 's') + (r.tp ? ' · ' + r.tp + '× <span class="lg">Total Player</span><abbr class="sm" title="Total Player">TP</abbr>' : '') + '</em></span>' +
+        '<span class="ids">' + flag(p.nat) + crest(p.crest, p.club) + '</span>' + ts + '<span class="pt">' + r.pts + '</span></li>';
+    };
     return '<section class="sec" id="tpx-standings" aria-labelledby="tpx-s-h"><div class="wrap stack"><h2 class="h2" id="tpx-s-h">Standings</h2>' + seg('Award', '’s award') +
-      (rows.length ? '<ol class="stand"><li class="st-head" aria-hidden="true"><span></span><span></span><span></span><span class="ts">TS24<br>rating</span><span class="pt">Pts</span></li>' + rows.map(function (r) {
-        var p = P(r.p);
-        // TotalScore24 average rating (2025/26), read live from the TotalScore sheet at build time (user 12-11)
-        var ts = r.ts != null ? '<span class="ts" aria-label="TotalScore24 average rating ' + r.ts.toFixed(2) + '">' + r.ts.toFixed(2) + '</span>' : '<span class="ts no" aria-label="No TotalScore24 rating">–</span>';
-        return '<li><span class="rk">' + r.rank + '</span>' + photo('players', r.p, p.photo, p.n, '', false, p.fy, 's') + '<span><strong>' + flag(p.nat) + e(p.n) + '</strong><em>' + e(p.club) + ' · ' + r.votes + ' vote' + (r.votes === 1 ? '' : 's') + (r.tp ? ' · ' + r.tp + '× Total Player' : '') + '</em></span>' + ts + '<span class="pt">' + r.pts + '</span></li>';
-      }).join('') + '</ol><p class="st-note">TotalScore24 average rating · ' + (a === 'w' ? 'national team games only: European Championship and World Cup 2026' : '2025/26 European club competitions, European Championship and World Cup 2026') + '</p>' : '<div class="empty">No ' + awardWord(a) + ' standings yet.</div>') + '</div></section>';
+      (rows.length ? '<ol class="stand"><li class="st-head" aria-hidden="true"><span></span><span></span><span></span><span></span><span class="ts">TS24<br>rating</span><span class="pt">Pts</span></li>' + rows.map(li).join('') + '</ol>' +
+        (rows.length > TOP ? '<button class="st-all" type="button" data-standall aria-expanded="false">Show all ' + rows.length + ' players</button>' : '') +
+        '<p class="st-note">TotalScore24 average rating · ' + (a === 'w' ? 'national team games only: European Championship and World Cup 2026' : '2025/26 European club competitions, European Championship and World Cup 2026') + '</p>' : '<div class="empty">No ' + awardWord(a) + ' standings yet.</div>') + '</div></section>';
   }
 
   // ------------------------------------------------------------------ render + events
   function render() {
     var res = phase() === 'results';
     var html = nav() +
-      (res ? opener() + total7s() + standings() + votesSection() + how() + legacy() + h2h() + partners() + hof() + follow(true)
+      (res ? opener() + standings() + total7s() + votesSection() + how() + legacy() + h2h() + partners() + hof() + follow(true)
            : heroVote() + how() + legacy() + h2h() + partners() + hof() + follow(false)) +
       (D.preview ? '<div class="notice">Preview · data from the award sheet on ' + e(day(D.updated)) + '. The ' + live().length + ' votes entered so far are shown as posted.</div>' : '');   // at the foot, so the fold matches the live page
     APP.innerHTML = html;
@@ -1135,6 +1141,14 @@
   });
   APP.addEventListener('load', function (ev) { var t = ev.target; if (t && t.tagName === 'IMG') { t.classList.add('ok'); if (t.parentNode && t.parentNode.classList) t.parentNode.classList.add('lo'); } }, true);
   APP.addEventListener('click', function (ev) {
+    // standings: show all / top 10
+    var sa = ev.target.closest('[data-standall]');
+    if (sa) { var ol = sa.previousElementSibling, all = !ol.classList.contains('all'); ol.classList.toggle('all', all); sa.setAttribute('aria-expanded', String(all));
+      sa.textContent = all ? 'Show top 10' : 'Show all ' + ol.querySelectorAll('li:not(.st-head)').length + ' players'; if (!all) ol.scrollIntoView({ block: 'start', behavior: reduced() ? 'auto' : 'smooth' }); return; }
+    // standings: a tapped row comes into focus (phones); a second tap or a tap elsewhere lets it go
+    var sr = ev.target.closest('.stand li:not(.st-head)');
+    Array.prototype.forEach.call(APP.querySelectorAll('.stand li.on'), function (x) { if (x !== sr) x.classList.remove('on'); });
+    if (sr) { sr.classList.toggle('on'); return; }
     // winner plates: a tap puts one in focus (season card), a second tap or a tap elsewhere takes it out
     var ow = ev.target.closest('.op-win:not(.op-none)');
     Array.prototype.forEach.call(APP.querySelectorAll('.op-win.on'), function (x) { if (x !== ow) x.classList.remove('on'); });
