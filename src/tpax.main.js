@@ -1013,12 +1013,21 @@
         b.textContent = '0';
         (function step(now) {
           if (!b.isConnected) return;
+          if (stage.classList.contains('settled')) { b.textContent = n; return; }   // the intro was cut short: the final number at once
           var k = Math.max(0, Math.min(1, (now - start) / 1300)), ez = 1 - Math.pow(1 - k, 4);
           b.textContent = Math.round(n * ez); if (k < 1) requestAnimationFrame(step);
         })(performance.now());
       });
     }
     function play() { played = true; t0 = performance.now(); stage.classList.add('go'); countUp(); setTimeout(function () { stage.classList.add('settled'); }, 3200); }   // settled: the focus changes run without the opening's delays
+    // touching, hovering or focusing a winner card during the intro ends it at once (user 12-11: the cards must respond
+    // straight away, not after the count-up): the delays drop, the numbers jump to their totals, the focus change runs now
+    function cutIntro(ev) {
+      if (!played || stage.classList.contains('settled') || !(ev.target.closest && ev.target.closest('.op-win'))) return;
+      stage.classList.add('settled');
+      Array.prototype.forEach.call(stage.querySelectorAll('.op-pts b'), function (b) { b.textContent = b.getAttribute('data-n'); });
+    }
+    ['pointerdown', 'pointerover', 'focusin'].forEach(function (t) { stage.addEventListener(t, cutIntro, { passive: true, capture: true }); });
     function draw(now) {
       var s = played ? (now - t0) / 1000 : 0, ln = reduce ? 1 : neonAt(s), lt = reduce ? 1 : topAt(s);
       if (ln.toFixed(2) !== nv) { nv = ln.toFixed(2); stage.style.setProperty('--nv', nv); }   // only while the lights come on
