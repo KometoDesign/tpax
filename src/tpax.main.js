@@ -1139,7 +1139,8 @@
     var row = function (x, i) {
       var p = P(x.p);
       return '<li><span class="bn-n">' + (i + 2) + '</span>' + photo('players', x.p, p.photo, p.n, 'bn-ph', false, p.fy, 's') +
-        '<span class="bn-nm"><b>' + e(p.l) + '</b><small>' + flag(p.nat) + x.pts + ' pts</small></span></li>';
+        '<span class="bn-nm"><b>' + e(p.l) + '</b><small>' + x.pts + ' pts</small></span>' +
+        '<span class="bn-id">' + flag(p.nat) + crest(p.crest, p.club) + '</span></li>';   // flag + crest on the right, the name gets the room (user 12-11)
     };
     // every tally is the player's TOTAL points (user 12-11), the order of the next best comes from the votes at this position
     return '<div class="bn"><div class="bn-in"><p class="bn-h"><b>' + b.pts + ' pts</b> in total</p>' +
