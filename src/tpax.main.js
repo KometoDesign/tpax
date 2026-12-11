@@ -1073,7 +1073,7 @@
     var li = function (r, i) {
       var p = P(r.p);
       var ts = r.ts != null ? '<span class="ts" aria-label="TotalScore24 average rating ' + r.ts.toFixed(2) + '">' + r.ts.toFixed(2) + '</span>' : '<span class="ts no" aria-label="No TotalScore24 rating">–</span>';
-      return '<li class="' + (i >= TOP ? 'more' : '') + (r.rank === 1 ? ' lead' : '') + '" tabindex="0"><span class="rk">' + r.rank + '</span>' + photo('players', r.p, p.photo, p.n, '', false, p.fy, 's') +
+      return '<li class="' + (i >= TOP ? 'more' : '') + (r.rank === 1 ? ' lead' : '') + '" tabindex="0" data-sp="' + e(r.p) + '" aria-expanded="false"><span class="rk">' + r.rank + '</span>' + photo('players', r.p, p.photo, p.n, '', false, p.fy, 's') +
         '<span class="nm"><strong>' + e(p.n) + '</strong><em>' + r.votes + ' vote' + (r.votes === 1 ? '' : 's') + (r.tp ? ' · ' + r.tp + '× <span class="lg">Total Player</span><abbr class="sm" title="Total Player">TP</abbr>' : '') + '</em></span>' +
         '<span class="ids">' + flag(p.nat) + crest(p.crest, p.club) + '</span>' + ts + '<span class="pt">' + r.pts + '</span></li>';
     };
@@ -1081,6 +1081,42 @@
       (rows.length ? '<ol class="stand"><li class="st-head" aria-hidden="true"><span></span><span></span><span></span><span></span><span class="ts">TS24<br>rating</span><span class="pt">Pts</span></li>' + rows.map(li).join('') + '</ol>' +
         (rows.length > TOP ? '<button class="st-all" type="button" data-standall aria-expanded="false">Show all ' + rows.length + ' players</button>' : '') +
         '<p class="st-note">TotalScore24 average rating · ' + (a === 'w' ? 'national team games only: European Championship and World Cup 2026' : '2025/26 European club competitions, European Championship and World Cup 2026') + '</p>' : '<div class="empty">No ' + awardWord(a) + ' standings yet.</div>') + '</div></section>';
+  }
+
+  // an opened standings row (user 12-11): the player large, then every juror who picked them as glass cards you can flick
+  // through, the ones who made them Total Player in red. Built on the first click only, so the list itself stays light.
+  function standDetail(pid, a) {
+    var p = P(pid), who = [], tps = 0;
+    live(a).forEach(function (j) {
+      var bs = j.ballots ? j.ballots.filter(function (b) { return b.a === a; }) : [{ a: j.a, picks: j.picks, tp: j.tp }];
+      bs.forEach(function (b) {
+        var slot = null; SLOTS.forEach(function (s) { if (b.picks[s] === pid) slot = s; });
+        if (slot) { var tp = b.tp === slot; if (tp) tps++; who.push({ j: j, tp: tp, slot: slot }); }
+      });
+    });
+    who.sort(function (x, y) { return (y.tp - x.tp) || (x.j.order - y.j.order); });   // Total Player votes first, then in posting order
+    var cards = who.map(function (w) {
+      var j = w.j;
+      return '<li class="sx-c' + (w.tp ? ' tp' : '') + '"><article class="hcard glass" aria-label="' + e(j.n + (w.tp ? ', Total Player vote' : '') + ', ' + w.slot) + '">' +
+        '<span class="hc-frame">' + photo('jurors', j.id, j.photo, j.n, 'hc-ph', false, j.fy) + '<span class="hc-awd">' + (w.tp ? 'Total Player' : e(w.slot)) + '</span></span>' +
+        '<span class="hc-id' + (j.f && j.l ? '' : ' nofn') + '"><small>' + e(j.posted ? day(j.posted) : 'Vote ' + j.order) + '</small>' +
+          (j.f && j.l ? '<span class="fn">' + e(j.f) + '</span><strong>' + e(j.l) + '</strong>' : '<strong>' + e(j.n) + '</strong>') + roleIcons(j) + '</span></article></li>';
+    }).join('');
+    var pic = p.photo ? '<img src="' + img('players/' + pid + '.webp') + '" alt="" decoding="async" style="object-position:50% ' + (p.fy || 30) + '%">' : '<span class="ph" aria-hidden="true">' + e(initials(p.n)) + '</span>';
+    return '<div class="sx"><div class="sx-in"><div class="sx-pic" role="img" aria-label="' + e(p.n) + '">' + pic + '</div>' +
+      '<div class="sx-jury"><p class="sx-h"><b>' + who.length + '</b> juror' + (who.length === 1 ? '' : 's') + ' picked ' + e(p.f || p.n) +
+        (tps ? ' · <span class="sx-tp">' + tps + '× Total Player</span>' : '') + '</p>' +
+        '<ul class="sx-row" aria-label="Jurors who picked ' + e(p.n) + '">' + cards + '</ul></div></div></div>';
+  }
+  function toggleStand(li) {
+    var open = !li.classList.contains('open');
+    Array.prototype.forEach.call(APP.querySelectorAll('.stand li.open'), function (x) { if (x !== li) { x.classList.remove('open'); x.setAttribute('aria-expanded', 'false'); } });
+    if (open && !li.querySelector('.sx')) li.insertAdjacentHTML('beforeend', standDetail(li.getAttribute('data-sp'), S.award));
+    li.classList.toggle('open', open); li.setAttribute('aria-expanded', String(open));
+    if (open) setTimeout(function () {   // bring the opened row up under the jump bar
+      var navH = (APP.querySelector('.nav') || { offsetHeight: 0 }).offsetHeight, dy = li.getBoundingClientRect().top - OPT.offset - navH - 8;
+      if (Math.abs(dy) > 2) glideScroll(dy, 420);
+    }, 60);
   }
 
   // ------------------------------------------------------------------ render + events
@@ -1136,6 +1172,8 @@
     if (big) { big.classList.remove('big'); big.setAttribute('aria-expanded', 'false'); big.focus(); }
   });
   APP.addEventListener('keydown', function (ev) {   // keyboard: Enter/Space on a winner plate, like a tap
+    var sk = ev.target.matches && ev.target.matches('.stand li[data-sp]') ? ev.target : null;
+    if (sk && (ev.key === 'Enter' || ev.key === ' ')) { ev.preventDefault(); toggleStand(sk); return; }
     var ow = ev.target.closest && ev.target.closest('.op-win:not(.op-none)');
     if (ow && (ev.key === 'Enter' || ev.key === ' ')) { ev.preventDefault(); ow.click(); }
   });
@@ -1145,10 +1183,9 @@
     var sa = ev.target.closest('[data-standall]');
     if (sa) { var ol = sa.previousElementSibling, all = !ol.classList.contains('all'); ol.classList.toggle('all', all); sa.setAttribute('aria-expanded', String(all));
       sa.textContent = all ? 'Show top 10' : 'Show all ' + ol.querySelectorAll('li:not(.st-head)').length + ' players'; if (!all) ol.scrollIntoView({ block: 'start', behavior: reduced() ? 'auto' : 'smooth' }); return; }
-    // standings: a tapped row comes into focus (phones); a second tap or a tap elsewhere lets it go
-    var sr = ev.target.closest('.stand li:not(.st-head)');
-    Array.prototype.forEach.call(APP.querySelectorAll('.stand li.on'), function (x) { if (x !== sr) x.classList.remove('on'); });
-    if (sr) { sr.classList.toggle('on'); return; }
+    // standings: a tap on a row opens it (photo + the jurors who picked them); a tap inside the open part leaves it open
+    var sr = ev.target.closest('.stand li[data-sp]');
+    if (sr) { if (!ev.target.closest('.sx')) toggleStand(sr); return; }
     // winner plates: a tap puts one in focus (season card), a second tap or a tap elsewhere takes it out
     var ow = ev.target.closest('.op-win:not(.op-none)');
     Array.prototype.forEach.call(APP.querySelectorAll('.op-win.on'), function (x) { if (x !== ow) x.classList.remove('on'); });
