@@ -299,7 +299,12 @@ def _results(js):
             if slot in t or pid in used: continue
             t[slot] = pid; used.add(pid)
         t7[a] = t
+        # the bench (user 12-11): per position the Total 7 player's points there and the next two best AT that position,
+        # players already in the Total 7 left out (a starter is not a sub); same order as the Total 7 (points, then id)
+        bench[a] = {slot: {'pts': at[a][slot][pid], 'subs': [{'p': q, 'pts': v} for v, q in sorted(((v, q) for q, v in at[a][slot].items() if q not in used), key=lambda x: (-x[0], x[1]))[:2]]}
+                    for slot, pid in t.items()}
     return st, t7
+bench = {'m': {}, 'w': {}}
 standings, total7 = _results(jurors)
 # TotalScore24 average rating per standings row, read LIVE from the TotalScore sheet on every build (user 12-11: the
 # final standings show each player's rating; never a stale copy). Reversed name order for Chinese names; the juror-fill
@@ -440,7 +445,7 @@ if PROD:
         j['story'] = j['story']   # the story graphic is pushed with the vote
     h2hSample = resultsSample = None
     if PHASE != 'results':
-        standings = {'m': [], 'w': []}; total7 = {'m': {}, 'w': {}}; total7Leader = {'m': None, 'w': None}
+        standings = {'m': [], 'w': []}; total7 = {'m': {}, 'w': {}}; total7Leader = {'m': None, 'w': None}; bench = {'m': {}, 'w': {}}
     keep = set()
     for j in jurors:
         for b in j.get('ballots') or [{'picks': j['picks']}]: keep.update(b['picks'].values())
@@ -450,7 +455,7 @@ import datetime
 data = {
     'v': 1, 'ah': fingerprints(), 'updated': datetime.datetime.now(datetime.timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ'), 'phase': PHASE, 'preview': not PROD,
     'edition': 'TPA X', 'season': '2025/26', 'resultsDate': '2026-12-22', 'ig': 'https://www.instagram.com/total_waterpolo/', 'igStories': 'https://www.instagram.com/stories/total_waterpolo/',   # a game's own Story link (g.story) wins over the account's Stories
-    'players': players, 'jurors': jurors, 'standings': standings, 'achievements': achievements, 'total7': total7, 'total7Leader': total7Leader,
+    'players': players, 'jurors': jurors, 'standings': standings, 'achievements': achievements, 'total7': total7, 'total7Leader': total7Leader, 'total7Bench': bench,
     'crestLight': sorted(f for f in os.listdir(os.path.join(IMG, 'crests', 'light')) if not f.startswith('.') and not f.endswith('.webp')) if os.path.isdir(os.path.join(IMG, 'crests', 'light')) else [], 'h2h': h2h, 'h2hSample': h2hSample, 'resultsSample': resultsSample, 'h2hTeams': teams, 'hofFy': hofFy, 'resultsStory': None, 'h2hPool': h2hPool, 'editions': editions, 'hof': hof,
 }
 os.makedirs(os.path.join(ROOT, 'site', 'data'), exist_ok=True)

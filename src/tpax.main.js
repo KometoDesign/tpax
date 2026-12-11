@@ -452,17 +452,19 @@
       '<button type="button" data-award="w" aria-pressed="' + (a === 'w') + '">Women' + (extra ? extra : '') + '</button>' +
       '<button type="button" data-award="m" aria-pressed="' + (a === 'm') + '">Men' + (extra ? extra : '') + '</button></div>';
   }
-  function formation(picks, tpSlot, labelA, labelB, tag, compact) {
+  function formation(picks, tpSlot, labelA, labelB, tag, compact, bench) {
     var cell = function (slot) {
       var pid = picks[slot]; if (!pid) return '<div class="tile"><div class="photo"><span class="ph">' + slot + '</span></div></div>';
       var p = P(pid), tp = slot === tpSlot;
-      return '<div class="tile' + (tp ? ' tp' : '') + '">' + photo('players', pid, p.photo, p.n, '', !!compact, compact ? p.fy : 0, 'm') + '<div class="shade"></div>' +
+      var t = '<div class="tile' + (tp ? ' tp' : '') + '">' + photo('players', pid, p.photo, p.n, '', !!compact, compact ? p.fy : 0, 'm') + '<div class="shade"></div>' +
         (tp ? '<span class="tag">' + e(tag || 'Total Player') + '</span>' : '') +
         '<div class="meta"><span class="ids">' + tip(flag(p.nat), NATS[p.nat] || p.nat) + tip(crest(p.crest, p.club), p.club) + '</span>' +
         '<span class="plate"><i>' + slot + '</i><b>' + e(p.l) + '</b></span></div></div>';
+      // results Total 7s (user 12-11): a tile opens downwards to show the bench, the next two best at that position
+      return bench && bench[slot] ? '<div class="tcell" tabindex="0" role="button" aria-expanded="false" data-t7b="' + slot + '" aria-label="' + e(p.n + ', ' + (SLOTNAME[slot] || slot) + ': show the next best') + '">' + t + '</div>' : t;
     };
     var lab = function (a, b) { return compact ? '<div class="tile void" aria-hidden="true"></div>' : '<div class="tile label"><small>' + e(a) + '</small><b>' + e(b) + '</b></div>'; };
-    return '<div class="form' + (compact ? ' sq' : '') + '">' + lab(labelA && labelA[0], labelA && labelA[1]) + cell('GK') + lab(labelB && labelB[0], labelB && labelB[1]) +
+    return '<div class="form' + (compact ? ' sq' : '') + (bench ? ' bx' : '') + '">' + lab(labelA && labelA[0], labelA && labelA[1]) + cell('GK') + lab(labelB && labelB[0], labelB && labelB[1]) +
       cell('LW') + cell('CF') + cell('RW') + cell('LD') + cell('CB') + cell('RD') + '</div>';
   }
   function jxAnim(panel, card, open, done) {
@@ -1071,10 +1073,28 @@
   }
   function total7s() {
     var a = S.award, t = D.total7[a] || {}, lead = (D.total7Leader || {})[a];
-    var body = Object.keys(t).length ? formation(t, lead, [a === 'w' ? 'Women’s' : 'Men’s', 'Total 7'], ['Season', D.season], 'Total Player') : '<div class="empty">The ' + awardWord(a) + ' Total 7 goes up on ' + e(longDay(D.resultsDate)) + '.</div>';
+    var body = Object.keys(t).length ? formation(t, lead, [a === 'w' ? 'Women’s' : 'Men’s', 'Total 7'], ['Season', D.season], 'Total Player', false, (D.total7Bench || {})[a]) : '<div class="empty">The ' + awardWord(a) + ' Total 7 goes up on ' + e(longDay(D.resultsDate)) + '.</div>';
     return '<section class="sec" id="tpx-total7" aria-labelledby="tpx-t7-h"><div class="wrap stack"><h2 class="h2" id="tpx-t7-h">The Total 7s</h2>' + seg('Award', '’s award') +
       '<div style="max-width:560px">' + body + '</div><span style="font-size:13px;color:#9aa0a6">Season ' + e(D.season) + '</span></div></section>';
   }
+  // the bench under an opened Total 7 tile: the Total 7 player's points at the position, then the next two (built on the first tap)
+  function benchDetail(slot, a) {
+    var b = ((D.total7Bench || {})[a] || {})[slot]; if (!b) return '';
+    var row = function (x, i) {
+      var p = P(x.p);
+      return '<li><span class="bn-n">' + (i + 2) + '</span>' + photo('players', x.p, p.photo, p.n, 'bn-ph', false, p.fy, 's') +
+        '<span class="bn-nm"><b>' + e(p.l) + '</b><small>' + flag(p.nat) + x.pts + ' pts</small></span></li>';
+    };
+    return '<div class="bn"><div class="bn-in"><p class="bn-h"><b>' + b.pts + ' pts</b> at ' + e((SLOTNAME[slot] || slot).toLowerCase()) + '</p>' +
+      (b.subs.length ? '<p class="bn-k">Next best</p><ol>' + b.subs.map(row).join('') + '</ol>' : '<p class="bn-k">No other votes here</p>') + '</div></div>';
+  }
+  function toggleBench(c) {
+    var open = !c.classList.contains('open'), a = S.award;
+    Array.prototype.forEach.call(APP.querySelectorAll('.form.bx .tcell.open'), function (x) { if (x !== c) { x.classList.remove('open'); x.setAttribute('aria-expanded', 'false'); } });
+    if (open && !c.querySelector('.bn')) c.insertAdjacentHTML('beforeend', benchDetail(c.getAttribute('data-t7b'), a));
+    void c.offsetHeight; c.classList.toggle('open', open); c.setAttribute('aria-expanded', String(open));
+  }
+
   // the ranking list, right after the winners (user 12-11): top 10, then "Show all" for every named player; flag + crest on the
   // right before the scores; a row under the pointer (or tapped) grows and the others step back
   function standings() {
@@ -1214,6 +1234,8 @@
   APP.addEventListener('keydown', function (ev) {   // keyboard: Enter/Space on a winner plate, like a tap
     var sk = ev.target.matches && ev.target.matches('.stand li[data-sp]') ? ev.target : null;
     if (sk && (ev.key === 'Enter' || ev.key === ' ')) { ev.preventDefault(); toggleStand(sk); return; }
+    var tk = ev.target.matches && ev.target.matches('.tcell[data-t7b]') ? ev.target : null;
+    if (tk && (ev.key === 'Enter' || ev.key === ' ')) { ev.preventDefault(); toggleBench(tk); return; }
     var ow = ev.target.closest && ev.target.closest('.op-win:not(.op-none)');
     if (ow && (ev.key === 'Enter' || ev.key === ' ')) { ev.preventDefault(); ow.click(); }
   });
@@ -1223,6 +1245,9 @@
     var sa = ev.target.closest('[data-standall]');
     if (sa) { var ol = sa.previousElementSibling, all = !ol.classList.contains('all'); ol.classList.toggle('all', all); sa.setAttribute('aria-expanded', String(all));
       sa.textContent = all ? 'Show top 10' : 'Show all ' + ol.querySelectorAll('li:not(.st-head)').length + ' players'; if (!all) ol.scrollIntoView({ block: 'start', behavior: reduced() ? 'auto' : 'smooth' }); return; }
+    // Total 7s: a tap on a tile opens its bench (the next two at that position); a second tap closes it
+    var tb = ev.target.closest('.tcell[data-t7b]');
+    if (tb) { if (!ev.target.closest('.bn')) toggleBench(tb); return; }
     // standings: a tap on a row opens it (photo + the jurors who picked them); a tap inside the open part leaves it open
     var sr = ev.target.closest('.stand li[data-sp]');
     if (sr) { if (!ev.target.closest('.sx')) toggleStand(sr); return; }
