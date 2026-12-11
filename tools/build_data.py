@@ -301,7 +301,9 @@ def _results(js):
         t7[a] = t
         # the bench (user 12-11): per position the Total 7 player's points there and the next two best AT that position,
         # players already in the Total 7 left out (a starter is not a sub); same order as the Total 7 (points, then id)
-        bench[a] = {slot: {'pts': at[a][slot][pid], 'subs': [{'p': q, 'pts': v} for v, q in sorted(((v, q) for q, v in at[a][slot].items() if q not in used), key=lambda x: (-x[0], x[1]))[:2]]}
+        # pts = the player's TOTAL points (user 12-11: the final placing is decided by hand, so the tally shows everything);
+        # 'at' = the points at this position, which only decide who is the next best there
+        bench[a] = {slot: {'pts': pts[a][pid], 'at': at[a][slot][pid], 'subs': [{'p': q, 'pts': pts[a][q], 'at': v} for v, q in sorted(((v, q) for q, v in at[a][slot].items() if q not in used), key=lambda x: (-x[0], x[1]))[:2]]}
                     for slot, pid in t.items()}
     return st, t7
 bench = {'m': {}, 'w': {}}
