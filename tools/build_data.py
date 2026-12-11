@@ -65,6 +65,12 @@ PLAYERS = [
     ('Elena Ruiz', 'ESP', 'CN Sant Andreu', 'SantAndreu.png'), ('Paula Camús', 'ESP', 'CN Sant Andreu', 'SantAndreu.png'),
     ('Kata Hajdú', 'HUN', 'UVSE', 'UVSE.png'), ('Kamilla Faragó', 'HUN', 'UVSE', 'UVSE.png'), ('Jordan Raney', 'USA', 'Ethnikos Piraeus', 'Ethnikos.png'),
     ('Bente Rogge', 'NED', 'ZV De Zaan', 'DeZaan.png'), ('Ekaterina Prokofyeva', 'RUS', 'KINEF Kirishi', 'KINEF.png'),
+    # 2026-12-01 batch (votes 26-31): new names; Makarova's 2025/26 club not confirmed in two sources, left empty
+    ('Soma Vogel', 'HUN', 'Ferencváros', 'Ferencvaros.svg'), ('Viktor Rašović', 'SRB', 'Radnički Kragujevac', 'RadnickiKragujevac.png'),
+    ('Matteo Iocchi Gratta', 'ITA', 'Pro Recco', 'ProRecco.png'), ('Vasilije Martinović', 'SRB', 'Novi Beograd', 'NoviBeograd.png'), ('Maria Makarova', 'RUS', '', ''), ('Amanda Longan', 'USA', 'NYAC', 'NYAC.png'),
+    ('Christina Siouti', 'GRE', 'Olympiacos', 'Olympiacos.png'), ('Unai Biel', 'ESP', 'CN Atlètic-Barceloneta', 'Barceloneta.png'), ('Alessandro Velotto', 'ITA', 'CN Atlètic-Barceloneta', 'Barceloneta.png'),
+    ('Laura Aarts', 'NED', 'CN Catalunya', 'Catalunya.png'), ('Maria Myriokefalitaki', 'GRE', 'Olympiacos', 'Olympiacos.png'), ('Nona Pérez', 'ESP', 'CN Sant Andreu', 'SantAndreu.png'), ('Sofia Giustini', 'ITA', 'Rapallo Pallanuoto', 'Rapallo.png'),   # votes 32-39 (sheet Players tab)
+    ('Gergő Fekete', 'HUN', 'Ferencváros', 'Ferencvaros.svg'), ('Vasiliki Plevritou', 'GRE', 'Olympiacos', 'Olympiacos.png'),   # votes 40-42
 ]
 players = {}
 for name, nat, club, crest in PLAYERS:
@@ -173,6 +179,60 @@ dh = J('dance-hr', 'Dance hr', 'Media', '', 25, DANCE_M, 'RD', [['text', '', 'da
 dh.update({'n': 'dance.hr', 'f': 'dance.hr', 'l': '', 'type': 'Media', 'a': 'm'})
 jurors += [dh]
 
+# 2026-12-01 batch from the colleague's sheet (GLASOVI M/Z): positions exactly as entered there
+jurors += [
+    J('varga-zsolt', 'Zsolt Varga', 'Hungary head coach', 'HUN', 26,
+      {'GK': 'vogel-soma', 'LW': 'granados-alvaro', 'CF': 'kakaris-konstantinos', 'RW': 'mandic-dusan', 'LD': 'manhercz-krisztian', 'CB': 'skoumpakis-dimitrios', 'RD': 'zalanki-gergo'}, 'LD', RL('HUN', 'Hungary head coach')),
+    J('pavlidis-theocharis', 'Theocharis Pavlidis', 'Greece head coach', 'GRE', 48,
+      {'GK': 'terre-martina', 'LW': 'ausmus-emily', 'CF': 'kearns-tilly', 'RW': 'makarova-maria', 'LD': 'neushul-ryann', 'CB': 'crespi-paula', 'RD': 'roemer-jewel'}, 'LW', RL('GRE', 'Greece head coach'), a='w'),
+    J('martin-david', 'David Martín', 'Spain head coach', 'ESP', 27,
+      {'GK': 'aguirre-unai', 'LW': 'martinovic-vasilije', 'CF': 'tahull-roger', 'RW': 'mandic-dusan', 'LD': 'jaksic-nikola', 'CB': 'skoumpakis-dimitrios', 'RD': 'argyropoulos-stylianos'}, 'RW', RL('ESP', 'Spain head coach')),
+    J('zalanki-gergo', 'Gergő Zalánki', 'Total Player 2023', 'HUN', 28,
+      {'GK': 'aguirre-unai', 'LW': 'argyropoulos-stylianos', 'CF': 'kakaris-konstantinos', 'RW': 'mandic-dusan', 'LD': 'munarriz-alberto', 'CB': 'skoumpakis-dimitrios', 'RD': 'sanahuja-bernat'}, 'LW', RL('HUN', 'Total Player 2023')),
+    J('rippon-rebecca', 'Rebecca Rippon', 'Australia head coach', 'AUS', 49,
+      {'GK': 'longan-amanda', 'LW': 'ausmus-emily', 'CF': 'joustra-kitty-lynn', 'RW': 'van-de-kraats-simone', 'LD': 'neushul-ryann', 'CB': 'crespi-paula', 'RD': 'garda-krisztina'}, 'LD', RL('AUS', 'Australia head coach'), a='w'),
+    J('mandic-dusan', 'Dušan Mandić', 'Total Player 2021 and 2024', 'SRB', 29,
+      {'GK': 'vogel-soma', 'LW': 'rasovic-strahinja', 'CF': 'kakaris-konstantinos', 'RW': 'nagy-akos', 'LD': 'argyropoulos-stylianos', 'CB': 'jaksic-nikola', 'RD': 'rasovic-viktor'}, 'LD', RL('SRB', 'Total Player 2021 and 2024')),
+    J('del-lungo-marco', 'Marco Del Lungo', 'Italy captain', 'ITA', 30,
+      {'GK': 'aguirre-unai', 'LW': 'manhercz-krisztian', 'CF': 'kakaris-konstantinos', 'RW': 'mandic-dusan', 'LD': 'argyropoulos-stylianos', 'CB': 'iocchi-gratta-matteo', 'RD': 'genidounias-konstantinos'}, 'CF', RL('ITA', 'Italy captain')),
+    J('jaksic-nikola', 'Nikola Jakšić', 'Serbia captain', 'SRB', 31,
+      {'GK': 'aguirre-unai', 'LW': 'rasovic-strahinja', 'CF': 'kakaris-konstantinos', 'RW': 'nagy-akos', 'LD': 'munarriz-alberto', 'CB': 'skoumpakis-dimitrios', 'RD': 'mandic-dusan'}, 'LD', RL('SRB', 'Serbia captain')),
+]
+
+
+# 2026-12-10: votes 32-39 (posted 4-9 Dec) were missing from the site; ballots exactly as in the juror posts (igbuild outbox/jurors.json)
+jurors += [
+    J('palma-david', 'David Palma', 'Sabadell head coach', 'ESP', 32,
+      {'GK': 'terre-martina', 'CF': 'camus-paula', 'CB': 'crespi-paula', 'LW': 'van-de-kraats-simone', 'LD': 'ortiz-bea', 'RW': 'ausmus-emily', 'RD': 'neushul-ryann'}, 'LW', RL(crest='Sabadell.png', club='Sabadell head coach'), a='w'),
+    J('bovo-alessandro', 'Alessandro Bovo', 'Brescia head coach', 'ITA', 33,
+      {'GK': 'glusac-milan', 'CF': 'tahull-roger', 'CB': 'jaksic-nikola', 'LW': 'vigvari-vince', 'LD': 'vernoux-thomas', 'RW': 'mandic-dusan', 'RD': 'munarriz-alberto'}, 'RW', RL(crest='Brescia.png', club='Brescia head coach')),
+    J('ballart-dani', 'Dani Ballart', 'Mataró head coach', 'ESP', 34,
+      {'GK': 'terre-martina', 'CF': 'kearns-tilly', 'CB': 'siouti-christina', 'LW': 'ausmus-emily', 'LD': 'fattal-rachel', 'RW': 'andrews-abby', 'RD': 'ortiz-bea'}, 'LW', RL(crest='Mataro.svg', club='Mataró head coach'), a='w'),
+    J('di-fulvio-francesco', 'Francesco Di Fulvio', 'Total Player 2022', 'ITA', 35,
+      {'GK': 'aguirre-unai', 'CF': 'tahull-roger', 'CB': 'jaksic-nikola', 'LW': 'biel-unai', 'LD': 'argyropoulos-stylianos', 'RW': 'mandic-dusan', 'RD': 'velotto-alessandro'}, 'CF', RL('ITA', 'Total Player 2022')),
+    J('munarriz-alberto', 'Alberto Munárriz', 'Spain captain', 'ESP', 37,
+      {'GK': 'aguirre-unai', 'CF': 'tahull-roger', 'CB': 'jaksic-nikola', 'LW': 'biel-unai', 'LD': 'manhercz-krisztian', 'RW': 'mandic-dusan', 'RD': 'argyropoulos-stylianos'}, 'CB', RL('ESP', 'Spain captain')),
+    J('nyeki-balazs', 'Balázs Nyéki', 'Ferencváros head coach', 'HUN', 38,
+      {'GK': 'vogel-soma', 'CF': 'kakaris-konstantinos', 'CB': 'jaksic-nikola', 'LW': 'manhercz-krisztian', 'LD': 'argyropoulos-stylianos', 'RW': 'mandic-dusan', 'RD': 'sanahuja-bernat'}, 'RW', RL(crest='Ferencvaros.svg', club='Ferencváros head coach')),
+    J('capanna-marco', 'Marco Capanna', 'SIS Roma head coach', 'ITA', 39,
+      {'GK': 'terre-martina', 'CF': 'joustra-kitty-lynn', 'CB': 'crespi-paula', 'LW': 'tricha-foteini', 'LD': 'ruiz-elena', 'RW': 'andrews-abby', 'RD': 'neushul-ryann'}, 'LW', RL(crest='SISRoma.png', club='SIS Roma head coach'), a='w'),
+]
+H2O_M = {'GK': 'aguirre-unai', 'CF': 'kakaris-konstantinos', 'CB': 'skoumpakis-dimitrios', 'LW': 'argyropoulos-stylianos', 'LD': 'vernoux-thomas', 'RW': 'mandic-dusan', 'RD': 'sanahuja-bernat'}
+H2O_W = {'GK': 'aarts-laura', 'CF': 'myriokefalitaki-maria', 'CB': 'perez-nona', 'LW': 'ortiz-bea', 'LD': 'giustini-sofia', 'RW': 'andrews-abby', 'RD': 'fattal-rachel'}
+h2o = J('h2opolo', 'H2Opolo ro', 'Media', '', 36, H2O_M, 'RW', [['text', '', 'h2opolo.ro']])
+h2o.update({'n': 'H2Opolo', 'f': 'H2Opolo', 'l': '', 'type': 'Media', 'a': 'm', 'ballots': [{'a': 'm', 'picks': H2O_M, 'tp': 'RW'}, {'a': 'w', 'picks': H2O_W, 'tp': 'LW'}]})
+jurors += [h2o]
+# 2026-12-11: votes 40-42 (posted 10-11 Dec) were missing from the site
+VV_M = {'GK': 'glusac-milan', 'CF': 'jaksic-nikola', 'CB': 'munarriz-alberto', 'LW': 'martinovic-vasilije', 'LD': 'fekete-gergo', 'RW': 'mandic-dusan', 'RD': 'sanahuja-bernat'}
+vv = J('vaterpolovesti', 'Vaterpolo Vesti', 'Media', '', 40, VV_M, 'RW', [['text', '', 'Media juror']])
+vv.update({'n': 'Vaterpolo Vesti', 'f': 'Vaterpolo', 'l': 'Vesti', 'type': 'Media', 'a': 'm'})
+jurors += [vv,
+    J('matajsz-mark', 'Márk Matajsz', 'Ferencváros head coach', 'HUN', 41,
+      {'GK': 'neszmely-boglarka', 'CF': 'joustra-kitty-lynn', 'CB': 'keszthelyi-rita', 'LW': 'plevritou-vasiliki', 'LD': 'ortiz-bea', 'RW': 'andrews-abby', 'RD': 'ausmus-emily'}, 'LD', RL(crest='Ferencvaros.svg', club='Ferencváros head coach'), a='w'),
+    J('fernandez-fran', 'Fran Fernández', 'Barceloneta head coach', 'ESP', 42,
+      {'GK': 'aguirre-unai', 'CF': 'tahull-roger', 'CB': 'jaksic-nikola', 'LW': 'manhercz-krisztian', 'LD': 'argyropoulos-stylianos', 'RW': 'mandic-dusan', 'RD': 'munarriz-alberto'}, 'CF', RL(crest='Barceloneta.png', club='Barceloneta head coach')),
+]
+jurors.sort(key=lambda q: q['order'])   # posting order
 # TEST media juror (preview only, user 2026-11-17): a media juror votes in both awards, so the card holds two ballots.
 # Not in the sheet and not counted in the standings.
 TEST_W = {'GK': 'terre-martina', 'LW': 'ausmus-emily', 'CF': 'leiton-paula', 'RW': 'van-de-kraats-simone', 'LD': 'keszthelyi-rita', 'CB': 'tricha-foteini', 'RD': 'ortiz-bea'}
