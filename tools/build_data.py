@@ -241,9 +241,15 @@ jurors += [
       {'GK': 'terre-martina', 'CF': 'joustra-kitty-lynn', 'CB': 'crespi-paula', 'LW': 'ausmus-emily', 'LD': 'markoch-bella', 'RW': 'van-de-kraats-simone', 'RD': 'tricha-foteini'}, 'LW', RL('RUS', 'Russia head coach'), a='w'),
     J('udovicic-dejan', 'Dejan Udovičić', 'USA head coach', 'USA', 47,
       {'GK': 'aguirre-unai', 'CF': 'kakaris-konstantinos', 'CB': 'skoumpakis-dimitrios', 'LW': 'jaksic-nikola', 'LD': 'argyropoulos-stylianos', 'RW': 'mandic-dusan', 'RD': 'sanahuja-bernat'}, 'LD', RL('USA', 'USA head coach')),
-    J('granados-alvaro', 'Álvaro Granados', 'Total Player 2025', 'ESP', 50,
+    J('granados-alvaro', 'Álvaro Granados', 'Total Player 2025', 'ESP', 51,   # the last juror (user 12-11)
       {'GK': 'aguirre-unai', 'CF': 'tahull-roger', 'CB': 'jaksic-nikola', 'LW': 'martinovic-vasilije', 'LD': 'vigvari-vince', 'RW': 'mandic-dusan', 'RD': 'munarriz-alberto'}, 'CF', RL('ESP', 'Total Player 2025')),
 ]
+# 2026-12-11: Total Waterpolo's own media ballot = vote 50, the second-to-last (Granados last)
+TW_M = {'GK': 'aguirre-unai', 'CF': 'tahull-roger', 'CB': 'jaksic-nikola', 'LW': 'argyropoulos-stylianos', 'LD': 'vernoux-thomas', 'RW': 'mandic-dusan', 'RD': 'munarriz-alberto'}
+TW_W = {'GK': 'terre-martina', 'CF': 'kearns-tilly', 'CB': 'ruiz-elena', 'LW': 'ausmus-emily', 'LD': 'tricha-foteini', 'RW': 'andrews-abby', 'RD': 'fattal-rachel'}
+tw = J('totalwaterpolo', 'Total Waterpolo', 'Media', '', 50, TW_M, 'LW', [['text', '', 'Media juror']])
+tw.update({'n': 'Total Waterpolo', 'f': 'Total', 'l': 'Waterpolo', 'type': 'Media', 'a': 'm', 'ballots': [{'a': 'm', 'picks': TW_M, 'tp': 'LW'}, {'a': 'w', 'picks': TW_W, 'tp': 'LW'}]})
+jurors += [tw]
 jurors.sort(key=lambda q: q['order'])   # posting order
 # TEST media juror (preview only, user 2026-11-17): a media juror votes in both awards, so the card holds two ballots.
 # Not in the sheet and not counted in the standings.
