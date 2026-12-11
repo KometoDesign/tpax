@@ -335,7 +335,8 @@
 .game.res .win,.game.res[aria-expanded="true"] .win{color:#fff;text-decoration:none}
 .game.res .yr:not(.win){color:rgba(255,255,255,.72)}
 .game.res{grid-template-columns:minmax(0,1fr) minmax(0,1fr) 22px}
-.game .st.pc{position:absolute;top:50%;transform:translate(-50%,-50%);display:flex;gap:14px;white-space:nowrap}
+.game .st.pc{position:absolute;top:50%;left:clamp(var(--pl,130px),var(--pa),calc(100% - var(--pr,158px)));transform:translate(-50%,-50%);display:flex;gap:14px;white-space:nowrap}   /* at the split, but never into a year: the right side also holds the + (user 12-11) */
+@media (max-width:359px){.game.res{padding:0 10px;gap:6px}.game.res .yr{font-size:21px}.game .st.pc{--pl:98px;--pr:132px;gap:8px}.game .st.pc b{font-size:18px}.game.res .sg{font-size:20px}}   /* small phones: the same row, a size down */
 .game .st.pc b{font:italic 800 22px/1 var(--cond);letter-spacing:0}
 
 /* how */
