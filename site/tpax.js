@@ -1096,7 +1096,7 @@ return '<section class="sec" id="tpx-standings" aria-labelledby="tpx-s-h"><div c
 var SLOTNAME = { GK: 'Goalkeeper', LW: 'Left wing', CF: 'Centre forward', RW: 'Right wing', LD: 'Left driver', CB: 'Centre back', RD: 'Right driver' };
 function standDetail(pid, a) {
 var p = P(pid), who = [], tps = 0;
-live(a).filter(function (j) { return !j.test; }).forEach(function (j) {
+live(a).forEach(function (j) {
 var bs = j.ballots ? j.ballots.filter(function (b) { return b.a === a; }) : [{ a: j.a, picks: j.picks, tp: j.tp }];
 bs.forEach(function (b) {
 var slot = null; SLOTS.forEach(function (s) { if (b.picks[s] === pid) slot = s; });
