@@ -1190,10 +1190,11 @@
   // through, the ones who made them Total Player in red. Built on the first click only, so the list itself stays light.
   var SLOTNAME = { GK: 'Goalkeeper', LW: 'Left wing', CF: 'Centre forward', RW: 'Right wing', LD: 'Left driver', CB: 'Centre back', RD: 'Right driver' };
   function standDetail(pid, a) {
-    var p = P(pid), who = [], tps = 0;
+    var p = P(pid), who = [], tps = 0, all = 0;   // all = every ballot cast for this award (user 12-11: "33/35 jurors picked …")
     live(a).forEach(function (j) {
       var bs = j.ballots ? j.ballots.filter(function (b) { return b.a === a; }) : [{ a: j.a, picks: j.picks, tp: j.tp }];
       bs.forEach(function (b) {
+        all++;
         var slot = null; SLOTS.forEach(function (s) { if (b.picks[s] === pid) slot = s; });
         if (slot) { var tp = b.tp === slot; if (tp) tps++; who.push({ j: j, tp: tp, slot: slot }); }
       });
@@ -1220,7 +1221,7 @@
     // no second photo (user 12-11): the row's own avatar grows instead, the jurors come below
     return '<div class="sx"><div class="sx-in">' +
       // two whole parts (user 12-11): never "10× TOTAL / PLAYER" across a line break; phones get one line each
-      '<div class="sx-jury"><p class="sx-h"><span class="sx-who"><b>' + who.length + '</b> juror' + (who.length === 1 ? '' : 's') + ' picked ' + e(p.f || p.n) + '</span>' +
+      '<div class="sx-jury"><p class="sx-h"><span class="sx-who"><b>' + who.length + '</b><span class="sx-of">/' + all + '</span> juror' + (all === 1 ? '' : 's') + ' picked ' + e(p.f || p.n) + '</span>' +
         (tps ? '<span class="sx-tp">' + tps + '× Total Player</span>' : '') + '</p>' +
         '<ul class="sx-row" aria-label="Jurors who picked ' + e(p.n) + '">' + cards + '</ul></div></div></div>';
   }
