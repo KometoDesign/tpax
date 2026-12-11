@@ -1121,19 +1121,32 @@
         '<ul class="sx-row" aria-label="Jurors who picked ' + e(p.n) + '">' + cards + '</ul></div></div></div>';
   }
   function toggleStand(li) {
-    var open = !li.classList.contains('open');
-    Array.prototype.forEach.call(APP.querySelectorAll('.stand li.open'), function (x) { if (x !== li) { x.classList.remove('open'); x.setAttribute('aria-expanded', 'false'); } });
+    var open = !li.classList.contains('open'), ol = li.parentNode;
+    var others = Array.prototype.filter.call(APP.querySelectorAll('.stand li.open'), function (x) { return x !== li; });
     if (open && !li.querySelector('.sx')) li.insertAdjacentHTML('beforeend', standDetail(li.getAttribute('data-sp'), S.award));
-    li.classList.toggle('open', open); li.setAttribute('aria-expanded', String(open));
+    function apply(on) {   // on: the new state; off: the state before the click
+      others.forEach(function (x) { x.classList.toggle('open', !on); x.setAttribute('aria-expanded', String(!on)); });
+      li.classList.toggle('open', on ? open : !open); li.setAttribute('aria-expanded', String(on ? open : !open));
+    }
+    // an opened row ends up CENTRED in the screen below the jump bar (user 12-11). The target comes from the layout as it
+    // will be once every row has finished opening/closing: measured with the transitions off, then the old state is put back
+    // and the change runs animated, while the page glides to that target (the rows above may be closing at the same time)
+    var target = null;
+    if (open) {
+      ol.classList.add('nofx'); apply(true); void ol.offsetHeight;
+      var r = li.getBoundingClientRect(), navH = (APP.querySelector('.nav') || { offsetHeight: 0 }).offsetHeight;
+      var top = OPT.offset + navH, avail = window.innerHeight - top, h = r.height;
+      target = window.scrollY + r.top - top - (h < avail ? (avail - h) / 2 : 8);
+      apply(false); void ol.offsetHeight; ol.classList.remove('nofx'); void ol.offsetHeight;
+    }
+    apply(true);
     var av = li.querySelector(':scope > .photo img');   // the grown avatar needs the medium photo (loaded on the first open only)
     if (open && av && av.src.indexOf('/players/s/') > -1) { var hi = new Image(); hi.onload = function () { av.src = hi.src; }; hi.src = av.src.replace('/players/s/', '/players/m/'); }
     if (open) {
-      var row = li.querySelector('.sx-row'), navH = (APP.querySelector('.nav') || { offsetHeight: 0 }).offsetHeight;
+      var row = li.querySelector('.sx-row');
       if (row && !row._f) { row._f = 1; row.addEventListener('scroll', function () { li.style.setProperty('--sxf', row.scrollLeft + row.clientWidth >= row.scrollWidth - 4 ? 0 : 1); }, { passive: true }); }
-      setTimeout(function () {   // bring the opened row up under the jump bar, the row above still peeking in
-        var dy = li.getBoundingClientRect().top - OPT.offset - navH - (window.innerWidth < 600 ? 44 : 8);
-        if (Math.abs(dy) > 2) glideScroll(dy, 420);
-      }, 60);
+      var dy = Math.max(0, target) - window.scrollY;
+      if (Math.abs(dy) > 2) glideScroll(dy, 480);   // a touch longer than the .45s row transition, so it lands on the final layout
     }
   }
 
