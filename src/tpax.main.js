@@ -578,7 +578,7 @@
       var n = Object.keys(eds).length;
       // user 12-11: right away clear these are THE champions, the best Total 7 of all the past editions: a red banner on top
       return '<article class="champ" aria-label="' + e(who + '’s T7 Head-to-Head champions: the ' + kind + ' of ' + T.year + ', the best of ' + n + ' editions') + '">' + (c.ph ? '<span class="ex">Placeholder · dashed = imaginary result</span>' : '') +
-        '<div class="ch-band"><div><span>' + who + '’s T7 Head-to-Head</span><b>Champions</b></div><img src="' + img('badge.png') + '" alt="" width="136" height="119" loading="lazy"></div>' +
+        '<div class="ch-band"><div><span>' + who + '’s T7 Head-to-Head</span><b>Champions</b></div><img src="' + img('badge_outline_lg.png') + '" alt="" width="136" height="119" loading="lazy"></div>' +
         '<header class="ch-h"><b>' + e(T.year) + '</b><strong>' + kind + '<em>The best of the last ' + n + ' editions</em>' + (tp ? '<small>Total Player ' + e(tp.n) + '</small>' : '') + '</strong></header>' +
         '<div class="pitch ch-f"><div class="half b ch"><span class="goal" aria-hidden="true"></span>' + SLOTS.map(function (pos) { return fieldNode(T, pos, 'b'); }).join('') + '</div></div>' +
         '<ol class="ch-road" aria-label="The road to the title">' + road + '</ol></article>';
@@ -939,7 +939,7 @@
     };
     var cards = card('w') + card('m');   // women first, as everywhere on the page
     return '<section class="op" id="tpx-winners" aria-labelledby="tpx-w-h"><canvas class="op-fx" aria-hidden="true"></canvas>' +
-      '<header class="op-top"><img src="' + img('badge.png') + '" alt="TPA X" width="136" height="119"><div class="op-kick"><span>Total Player Award ' + e(year) + '</span>' + (demo ? '<span class="op-chip">Example</span>' : '') + '</div>' +
+      '<header class="op-top"><img src="' + img('badge_outline_lg.png') + '" alt="TPA X" width="136" height="119"><div class="op-kick"><span>Total Player Award ' + e(year) + '</span>' + (demo ? '<span class="op-chip">Example</span>' : '') + '</div>' +
       '<h1 id="tpx-w-h">The 10th Total Players</h1></header><div class="op-pair">' + cards + '</div></section>';
   }
   var OP_FOG = [
@@ -1205,7 +1205,7 @@
         // juror made them Total Player; then the juror's name and role; flag and/or crest big on the right
         // (a past Total Player juror: the TPA badge + their flag/crest)
         var L = j.lines && j.lines.length ? j.lines : [['flag', j.nat, j.role]], pastTP = L.some(function (l) { return /Total Player/.test(l[2] || ''); });
-        var ico = (pastTP ? '<img class="sx-badge" src="' + img('badge.png') + '" alt="Past Total Player" width="40" height="35" loading="lazy">' : '') +
+        var ico = (pastTP ? '<img class="sx-badge" src="' + img('badge_outline_lg.png') + '" alt="Past Total Player" width="40" height="35" loading="lazy">' : '') +
           L.map(function (l) { return l[0] === 'crest' ? crest(l[1], l[2]) : l[0] === 'flag' ? flag(l[1]) : ''; }).join('');
         var role = L.map(function (l) { return e((l[2] || '').replace(/\*$/, '')); }).filter(Boolean).join(' · ');
         return '<li class="sx-c' + (w.tp ? ' tp' : '') + '"><article class="hcard glass" aria-label="' + e(j.n + ': ' + (SLOTNAME[w.slot] || w.slot) + (w.tp ? ', Total Player' : '')) + '">' +
