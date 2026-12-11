@@ -71,6 +71,7 @@ PLAYERS = [
     ('Christina Siouti', 'GRE', 'Olympiacos', 'Olympiacos.png'), ('Unai Biel', 'ESP', 'CN Atlètic-Barceloneta', 'Barceloneta.png'), ('Alessandro Velotto', 'ITA', 'CN Atlètic-Barceloneta', 'Barceloneta.png'),
     ('Laura Aarts', 'NED', 'CN Catalunya', 'Catalunya.png'), ('Maria Myriokefalitaki', 'GRE', 'Olympiacos', 'Olympiacos.png'), ('Nona Pérez', 'ESP', 'CN Sant Andreu', 'SantAndreu.png'), ('Sofia Giustini', 'ITA', 'Rapallo Pallanuoto', 'Rapallo.png'),   # votes 32-39 (sheet Players tab)
     ('Gergő Fekete', 'HUN', 'Ferencváros', 'Ferencvaros.svg'), ('Vasiliki Plevritou', 'GRE', 'Olympiacos', 'Olympiacos.png'),   # votes 40-42
+    ('Bella Markoch', 'RUS', '', ''),   # vote 45; 2025/26 club not in the sheet
 ]
 players = {}
 for name, nat, club, crest in PLAYERS:
@@ -231,6 +232,17 @@ jurors += [vv,
       {'GK': 'neszmely-boglarka', 'CF': 'joustra-kitty-lynn', 'CB': 'keszthelyi-rita', 'LW': 'plevritou-vasiliki', 'LD': 'ortiz-bea', 'RW': 'andrews-abby', 'RD': 'ausmus-emily'}, 'LD', RL(crest='Ferencvaros.svg', club='Ferencváros head coach'), a='w'),
     J('fernandez-fran', 'Fran Fernández', 'Barceloneta head coach', 'ESP', 42,
       {'GK': 'aguirre-unai', 'CF': 'tahull-roger', 'CB': 'jaksic-nikola', 'LW': 'manhercz-krisztian', 'LD': 'argyropoulos-stylianos', 'RW': 'mandic-dusan', 'RD': 'munarriz-alberto'}, 'CF', RL(crest='Barceloneta.png', club='Barceloneta head coach')),
+]
+# 2026-12-11: released votes 44-50, added ahead (data.json shows a vote only once live.json has it posted)
+jurors += [
+    J('macan-marko', 'Marko Macan', 'Waspo 98 Hannover captain', 'CRO', 44,
+      {'GK': 'aguirre-unai', 'CF': 'kakaris-konstantinos', 'CB': 'skoumpakis-dimitrios', 'LW': 'argyropoulos-stylianos', 'LD': 'munarriz-alberto', 'RW': 'mandic-dusan', 'RD': 'sanahuja-bernat'}, 'LW', RL(crest='Waspo98Hannover.png', club='Waspo 98 Hannover captain')),
+    J('markoch-sergey', 'Sergey Markoch', 'Russia head coach', 'RUS', 45,
+      {'GK': 'terre-martina', 'CF': 'joustra-kitty-lynn', 'CB': 'crespi-paula', 'LW': 'ausmus-emily', 'LD': 'markoch-bella', 'RW': 'van-de-kraats-simone', 'RD': 'tricha-foteini'}, 'LW', RL('RUS', 'Russia head coach'), a='w'),
+    J('udovicic-dejan', 'Dejan Udovičić', 'USA head coach', 'USA', 47,
+      {'GK': 'aguirre-unai', 'CF': 'kakaris-konstantinos', 'CB': 'skoumpakis-dimitrios', 'LW': 'jaksic-nikola', 'LD': 'argyropoulos-stylianos', 'RW': 'mandic-dusan', 'RD': 'sanahuja-bernat'}, 'LD', RL('USA', 'USA head coach')),
+    J('granados-alvaro', 'Álvaro Granados', 'Total Player 2025', 'ESP', 50,
+      {'GK': 'aguirre-unai', 'CF': 'tahull-roger', 'CB': 'jaksic-nikola', 'LW': 'martinovic-vasilije', 'LD': 'vigvari-vince', 'RW': 'mandic-dusan', 'RD': 'munarriz-alberto'}, 'CF', RL('ESP', 'Total Player 2025')),
 ]
 jurors.sort(key=lambda q: q['order'])   # posting order
 # TEST media juror (preview only, user 2026-11-17): a media juror votes in both awards, so the card holds two ballots.
