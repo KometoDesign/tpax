@@ -1176,7 +1176,7 @@
       var ts = r.ts != null ? '<span class="ts" aria-label="TotalScore24 average rating ' + r.ts.toFixed(2) + '">' + r.ts.toFixed(2) + '</span>' : '<span class="ts no" aria-label="No TotalScore24 rating">–</span>';
       return '<li class="' + (i >= TOP ? 'more' : '') + (r.rank === 1 ? ' lead' : '') + '" tabindex="0" data-sp="' + e(r.p) + '" aria-expanded="false"><span class="rk">' + r.rank + '</span>' + photo('players', r.p, p.photo, p.n, '', false, p.fy, 's') +
         '<span class="nm"><strong>' + e(p.n) + '</strong><em>' + r.votes + ' vote' + (r.votes === 1 ? '' : 's') + (r.tp ? ' · ' + r.tp + '× <span class="lg">Total Player</span><abbr class="sm" title="Total Player">TP</abbr>' : '') + '</em>' +
-          '<span class="nc"><span>' + e(NATS[p.nat] || p.nat || '') + '</span>' + (p.club ? '<span>' + e(p.club) + '</span>' : '') + '</span></span>' +   // an opened row only: nation · club (user 12-11)
+          '<span class="nc"><span>' + flag(p.nat) + e(NATS[p.nat] || p.nat || '') + '</span>' + (p.club ? '<span>' + crest(p.crest, p.club) + e(p.club) + '</span>' : '') + '</span></span>' +   // opened row: the flag and crest move here, in front of what they stand for (user 12-11)   // an opened row only: nation · club (user 12-11)
         '<span class="ids">' + flag(p.nat) + crest(p.crest, p.club) + '</span>' + ts + '<span class="pt">' + r.pts + '</span></li>';
     };
     return '<section class="sec" id="tpx-standings" aria-labelledby="tpx-s-h"><div class="wrap stack"><h2 class="h2" id="tpx-s-h">Standings</h2>' + seg('Award', '’s award') +
