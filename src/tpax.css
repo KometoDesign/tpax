@@ -230,9 +230,13 @@
 .tile .tfoot .meta{position:static}
 /* grown: the photo fills the whole tile; a gradient rises from the bottom, solid behind the name and the bench (their height
    measured as --fh) and fading out above them, so most of the player still shows (user 12-11: no hard bar) */
-.tcell > .tile::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;opacity:0;transition:opacity .45s ease;
+/* its own layer above the photo (the Total Player tile's ::before/::after are its red wash and neon bar) */
+.tcell > .tile > .tgrad{position:absolute;inset:0;z-index:1;pointer-events:none;opacity:0;transition:opacity .45s ease;
   background:linear-gradient(0deg,#16171a 0,#16171a calc(var(--fh,50%) * .45),rgba(22,23,26,.86) calc(var(--fh,50%) * .75),rgba(22,23,26,.5) var(--fh,50%),rgba(22,23,26,0) calc(var(--fh,50%) + 48px))}
-.tcell.open > .tile::after{opacity:1}
+.tcell.open > .tile > .tgrad{opacity:1}
+.tcell.open > .tile.tp::before{opacity:0}
+/* the Total Player tile's red outline: the name and the bench keep clear of it (user 12-11) */
+.tcell > .tile.tp .tfoot{left:10px;right:10px;bottom:10px}
 /* the photo lifts so the face sits above the name, its lower part running under the solid end of the gradient */
 .tcell > .tile > .photo{transition:bottom .55s var(--ease,cubic-bezier(.2,.75,.2,1))}
 .tcell.open > .tile > .photo{bottom:calc(var(--fh,50%) * .45)}
@@ -405,7 +409,7 @@
 
 /* results */
 .stand{list-style:none;margin:0;padding:0}
-.stand > li{display:grid;grid-template-columns:26px 40px minmax(0,1fr) auto 36px 42px;gap:8px;align-items:center;min-height:60px;border-top:1px solid var(--line);
+.stand > li{display:grid;grid-template-columns:26px 40px minmax(0,1fr) auto 36px 42px;gap:6px;align-items:center;min-height:60px;border-top:1px solid var(--line);padding:0 2px 0 11px;   /* clear of the red bar (user 12-11) */
   position:relative;transform-origin:50% 50%;transition:transform .3s var(--ease,ease),opacity .3s ease,background .3s ease,box-shadow .3s ease,min-height .3s var(--ease,ease),grid-template-columns .4s var(--ease,ease);outline:0}
 .stand .ts{font:700 17px/1 var(--cond);color:#cfd3d8;text-align:right;font-variant-numeric:tabular-nums}
 .stand .ts.no{color:#5d6168}
@@ -503,7 +507,7 @@
 .st-all{align-self:flex-start;margin-top:4px;padding:11px 18px;border:1px solid rgba(255,255,255,.35);background:transparent;color:#fff;font:700 13px/1 var(--sans);letter-spacing:.08em;text-transform:uppercase;cursor:pointer}
 .st-all:hover{background:#fff;color:var(--ink)}
 .st-note{margin:6px 0 0;font-size:12px;color:var(--muted)}
-@media (min-width:600px){.stand > li{grid-template-columns:34px 44px minmax(0,1fr) auto 56px 54px;gap:10px;padding:0 8px}.stand .ids{gap:8px}.stand .ids .flag{width:24px;height:16px}.stand .ids .crest{height:26px;max-width:30px}.stand .ts{font-size:19px}}
+@media (min-width:600px){.stand > li{grid-template-columns:34px 44px minmax(0,1fr) auto 56px 54px;gap:10px;padding:0 8px 0 16px}.stand .ids{gap:8px}.stand .ids .flag{width:24px;height:16px}.stand .ids .crest{height:26px;max-width:30px}.stand .ts{font-size:19px}}
 .stand .rk{font:italic 800 22px/1 var(--cond);color:#5d6168}
 .stand > li > .photo{width:40px;height:40px}@media (min-width:600px){.stand > li > .photo{width:44px;height:44px}}
 .stand strong{display:block;font:700 19px/1.02 var(--cond);text-transform:uppercase;overflow-wrap:anywhere}@media (min-width:600px){.stand strong{font-size:20px}}

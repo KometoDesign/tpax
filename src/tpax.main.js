@@ -457,7 +457,7 @@
       var pid = picks[slot]; if (!pid) return '<div class="tile"><div class="photo"><span class="ph">' + slot + '</span></div></div>';
       var p = P(pid), tp = slot === tpSlot;
       var bx = bench && bench[slot];
-      var t = '<div class="tile' + (tp ? ' tp' : '') + '">' + photo('players', pid, p.photo, p.n, '', !!compact, compact ? p.fy : 0, 'm') + '<div class="shade"></div>' +
+      var t = '<div class="tile' + (tp ? ' tp' : '') + '">' + photo('players', pid, p.photo, p.n, '', !!compact, compact ? p.fy : 0, 'm') + '<div class="shade"></div>' + (bx ? '<span class="tgrad" aria-hidden="true"></span>' : '') +
         (tp ? '<span class="tag">' + e(tag || 'Total Player') + '</span>' : '') + (bx ? '<div class="tfoot">' : '') +
         '<div class="meta"><span class="ids">' + tip(flag(p.nat), NATS[p.nat] || p.nat) + tip(crest(p.crest, p.club), p.club) + '</span>' +
         '<span class="plate"><i>' + slot + '</i><b>' + e(p.l) + '</b></span>' +
@@ -1180,13 +1180,14 @@
     // will be once every row has finished opening/closing: measured with the transitions off, then the old state is put back
     // and the change runs animated, while the page glides to that target (the rows above may be closing at the same time)
     var target = null;
+    ol.classList.add('nofx'); apply(true); void ol.offsetHeight;
+    [li].concat(others).forEach(function (x) { var nm = x.querySelector(':scope > .nm'); if (nm) fitName(nm); });   // names fitted to the final columns
     if (open) {
-      ol.classList.add('nofx'); apply(true); void ol.offsetHeight;
       var r = li.getBoundingClientRect(), navH = (APP.querySelector('.nav') || { offsetHeight: 0 }).offsetHeight;
       var top = OPT.offset + navH, avail = window.innerHeight - top, h = r.height;
       target = window.scrollY + r.top - top - (h < avail ? (avail - h) / 2 : 8);
-      apply(false); void ol.offsetHeight; ol.classList.remove('nofx'); void ol.offsetHeight;
     }
+    apply(false); void ol.offsetHeight; ol.classList.remove('nofx'); void ol.offsetHeight;
     apply(true);
     var av = li.querySelector(':scope > .photo img');   // the grown avatar needs the medium photo (loaded on the first open only)
     if (open && av && av.src.indexOf('/players/s/') > -1) { var hi = new Image(); hi.onload = function () { av.src = hi.src; }; hi.src = av.src.replace('/players/s/', '/players/m/'); }
@@ -1214,9 +1215,28 @@
     openerFx();
     cachedImgs(APP);
     hofReveal();
+    fitNames();
   }
   // images the browser already has (a redraw, a revisit) show at once; the rest fade in on load (the 'ok' class, set by the load listener)
   function cachedImgs(box) { Array.prototype.forEach.call(box.querySelectorAll('img:not(.ok)'), function (im) { if (im.complete && im.naturalWidth) im.classList.add('ok'); }); }
+  // standings names never break inside a word (user 12-11): a surname wider than its column gets a smaller size, refitted
+  // whenever the column changes (row opened, closed, Show all, rotation); a ResizeObserver per name cell
+  var nameRO = null;
+  function fitName(nm) {
+    var s = nm.querySelector('strong'); if (!s) return;
+    var w = nm.clientWidth; if (!w || w === nm._w) return; nm._w = w;
+    s.style.fontSize = ''; var cs = getComputedStyle(s), base = parseFloat(cs.fontSize), sp = document.createElement('span');
+    sp.style.cssText = 'position:absolute;visibility:hidden;white-space:nowrap;left:0;top:0'; sp.style.font = cs.font; sp.style.letterSpacing = cs.letterSpacing; sp.style.textTransform = cs.textTransform;
+    nm.appendChild(sp); var mx = 0;
+    s.textContent.split(/\s+/).forEach(function (x) { sp.textContent = x; mx = Math.max(mx, sp.getBoundingClientRect().width); });
+    nm.removeChild(sp);
+    if (mx > w) s.style.fontSize = Math.max(11, Math.floor(base * (w - 1) / mx * 10) / 10) + 'px';
+  }
+  function fitNames() {
+    var cells = APP.querySelectorAll('.stand > li:not(.st-head) > .nm'); if (!cells.length) return;
+    if (!nameRO && window.ResizeObserver) nameRO = new ResizeObserver(function (es) { es.forEach(function (en) { fitName(en.target); }); });
+    Array.prototype.forEach.call(cells, function (nm) { if (nameRO) nameRO.observe(nm); else fitName(nm); });
+  }
   function rerender(keepY) { var y = window.scrollY; render(); if (keepY) window.scrollTo(0, y); }
   // phones: move the portrait trophy loop so its crest (40 % down the frame) sits midway between the tagline and the vote tabs
   function alignHero() {
