@@ -1085,6 +1085,7 @@
 
   // an opened standings row (user 12-11): the player large, then every juror who picked them as glass cards you can flick
   // through, the ones who made them Total Player in red. Built on the first click only, so the list itself stays light.
+  var SLOTNAME = { GK: 'Goalkeeper', LW: 'Left wing', CF: 'Centre forward', RW: 'Right wing', LD: 'Left driver', CB: 'Centre back', RD: 'Right driver' };
   function standDetail(pid, a) {
     var p = P(pid), who = [], tps = 0;
     live(a).forEach(function (j) {
@@ -1097,10 +1098,18 @@
     who.sort(function (x, y) { return (y.tp - x.tp) || (x.j.order - y.j.order); });   // Total Player votes first, then in posting order
     var cards = who.map(function (w) {
       var j = w.j;
-      return '<li class="sx-c' + (w.tp ? ' tp' : '') + '"><article class="hcard glass" aria-label="' + e(j.n + (w.tp ? ', Total Player vote' : '') + ', ' + w.slot) + '">' +
-        '<span class="hc-frame">' + photo('jurors', j.id, j.photo, j.n, 'hc-ph', false, j.fy) + '<span class="hc-awd">' + (w.tp ? 'Total Player' : e(w.slot)) + '</span></span>' +
-        '<span class="hc-id' + (j.f && j.l ? '' : ' nofn') + '"><small>' + e(j.posted ? day(j.posted) : 'Vote ' + j.order) + '</small>' +
-          (j.f && j.l ? '<span class="fn">' + e(j.f) + '</span><strong>' + e(j.l) + '</strong>' : '<strong>' + e(j.n) + '</strong>') + roleIcons(j) + '</span></article></li>';
+        // card (user 12-11): photo clean; below it the position written out, with a red Total Player pill in front when the
+        // juror made them Total Player; then the juror's name and role; flag and/or crest big on the right
+        // (a past Total Player juror: the TPA badge + their flag/crest)
+        var L = j.lines && j.lines.length ? j.lines : [['flag', j.nat, j.role]], pastTP = L.some(function (l) { return /Total Player/.test(l[2] || ''); });
+        var ico = (pastTP ? '<img class="sx-badge" src="' + img('badge.png') + '" alt="Past Total Player" width="40" height="35" loading="lazy">' : '') +
+          L.map(function (l) { return l[0] === 'crest' ? crest(l[1], l[2]) : l[0] === 'flag' ? flag(l[1]) : ''; }).join('');
+        var role = L.map(function (l) { return e((l[2] || '').replace(/\*$/, '')); }).filter(Boolean).join(' · ');
+        return '<li class="sx-c' + (w.tp ? ' tp' : '') + '"><article class="hcard glass" aria-label="' + e(j.n + ': ' + (SLOTNAME[w.slot] || w.slot) + (w.tp ? ', Total Player' : '')) + '">' +
+          '<span class="hc-frame">' + photo('jurors', j.id, j.photo, j.n, 'hc-ph', false, j.fy) + '</span>' +
+          '<span class="sx-id"><span class="sx-txt"><span class="sx-pos">' + (w.tp ? '<span class="sx-tpt">Total Player</span>' : '') + e(SLOTNAME[w.slot] || w.slot) + '</span>' +
+            (j.f && j.l ? '<span class="sx-fn">' + e(j.f) + '</span><strong>' + e(j.l) + '</strong>' : '<strong>' + e(j.n) + '</strong>') +
+            '<span class="sx-role">' + role + '</span></span><span class="sx-ico">' + ico + '</span></span></article></li>';
     }).join('');
     var pic = p.photo ? '<img src="' + img('players/' + pid + '.webp') + '" alt="" decoding="async" style="object-position:50% ' + (p.fy || 30) + '%">' : '<span class="ph" aria-hidden="true">' + e(initials(p.n)) + '</span>';
     return '<div class="sx"><div class="sx-in"><div class="sx-pic" role="img" aria-label="' + e(p.n) + '">' + pic + '</div>' +
