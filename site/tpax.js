@@ -1007,8 +1007,8 @@ var p = P(x.p);
 return '<li><span class="bn-n">' + (i + 2) + '</span>' + photo('players', x.p, p.photo, p.n, 'bn-ph', false, p.fy, 's') +
 '<span class="bn-nm"><b>' + e(p.l) + '</b><small>' + flag(p.nat) + x.pts + ' pts</small></span></li>';
 };
-return '<div class="bn"><div class="bn-in"><p class="bn-h"><b>' + b.pts + ' pts</b> at ' + e((SLOTNAME[slot] || slot).toLowerCase()) + '</p>' +
-(b.subs.length ? '<p class="bn-k">Next best</p><ol>' + b.subs.map(row).join('') + '</ol>' : '<p class="bn-k">No other votes here</p>') + '</div></div>';
+return '<div class="bn"><div class="bn-in"><p class="bn-h"><b>' + b.pts + ' pts</b> in total</p>' +
+(b.subs.length ? '<p class="bn-k">Next best at ' + e(SLOTNAME[slot] || slot) + '</p><ol>' + b.subs.map(row).join('') + '</ol>' : '<p class="bn-k">No other votes here</p>') + '</div></div>';
 }
 function toggleBench(c) {
 var open = !c.classList.contains('open'), a = S.award;
