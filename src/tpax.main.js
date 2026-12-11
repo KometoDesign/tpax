@@ -1114,8 +1114,8 @@
             '<span class="sx-pos"><small>Picked ' + (a === 'w' ? 'her' : 'him') + ' at</small><span class="sx-pills"><span class="sx-pp">' + e(SLOTNAME[w.slot] || w.slot) + '</span>' +
             (w.tp ? '<span class="sx-tpt">Total Player</span>' : '') + '</span></span></span><span class="sx-ico">' + ico + '</span></span></article></li>';
     }).join('');
-    var pic = p.photo ? '<img src="' + img('players/' + pid + '.webp') + '" alt="" decoding="async" style="object-position:50% ' + (p.fy || 30) + '%">' : '<span class="ph" aria-hidden="true">' + e(initials(p.n)) + '</span>';
-    return '<div class="sx"><div class="sx-in"><div class="sx-pic" role="img" aria-label="' + e(p.n) + '">' + pic + '</div>' +
+    // no second photo (user 12-11): the row's own avatar grows instead, the jurors come below
+    return '<div class="sx"><div class="sx-in">' +
       '<div class="sx-jury"><p class="sx-h"><b>' + who.length + '</b> juror' + (who.length === 1 ? '' : 's') + ' picked ' + e(p.f || p.n) +
         (tps ? ' · <span class="sx-tp">' + tps + '× Total Player</span>' : '') + '</p>' +
         '<ul class="sx-row" aria-label="Jurors who picked ' + e(p.n) + '">' + cards + '</ul></div></div></div>';
@@ -1125,15 +1125,10 @@
     Array.prototype.forEach.call(APP.querySelectorAll('.stand li.open'), function (x) { if (x !== li) { x.classList.remove('open'); x.setAttribute('aria-expanded', 'false'); } });
     if (open && !li.querySelector('.sx')) li.insertAdjacentHTML('beforeend', standDetail(li.getAttribute('data-sp'), S.award));
     li.classList.toggle('open', open); li.setAttribute('aria-expanded', String(open));
+    var av = li.querySelector(':scope > .photo img');   // the grown avatar needs the medium photo (loaded on the first open only)
+    if (open && av && av.src.indexOf('/players/s/') > -1) { var hi = new Image(); hi.onload = function () { av.src = hi.src; }; hi.src = av.src.replace('/players/s/', '/players/m/'); }
     if (open) {
-      var sx = li.querySelector('.sx'), row = li.querySelector('.sx-row'), navH = (APP.querySelector('.nav') || { offsetHeight: 0 }).offsetHeight;
-      // phones: the opened row fits the screen with a strip of the rows above and below still showing (user 12-11):
-      // the photo takes whatever height the rest leaves
-      if (window.innerWidth < 600 && sx) {
-        var peek = 44, head = li.offsetHeight - (sx.offsetHeight || 0), inner = sx.querySelector('.sx-in'), pic = sx.querySelector('.sx-pic');
-        var rest = head + inner.scrollHeight - pic.offsetHeight + 20;   // everything but the photo, the open padding included
-        li.style.setProperty('--sxr', Math.round(OPT.offset + navH + 2 * peek + rest) + 'px');
-      }
+      var row = li.querySelector('.sx-row'), navH = (APP.querySelector('.nav') || { offsetHeight: 0 }).offsetHeight;
       if (row && !row._f) { row._f = 1; row.addEventListener('scroll', function () { li.style.setProperty('--sxf', row.scrollLeft + row.clientWidth >= row.scrollWidth - 4 ? 0 : 1); }, { passive: true }); }
       setTimeout(function () {   // bring the opened row up under the jump bar, the row above still peeking in
         var dy = li.getBoundingClientRect().top - OPT.offset - navH - (window.innerWidth < 600 ? 44 : 8);
