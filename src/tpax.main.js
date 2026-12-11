@@ -1293,6 +1293,18 @@
     if (!nameRO && window.ResizeObserver) nameRO = new ResizeObserver(function (es) { es.forEach(function (en) { fitName(en.target); }); });
     Array.prototype.forEach.call(cells, function (nm) { if (nameRO) nameRO.observe(nm); else fitName(nm); });
   }
+  // a Women/Men switch redraws only the sections that follow the tab: the hero (vote row, trophy loop, results opener)
+  // loads once with the page and stays as it is (user 12-11)
+  function redrawAward() {
+    var y = window.scrollY;
+    [['tpx-standings', standings], ['tpx-total7', total7s], ['tpx-h2h', h2h]].forEach(function (x) {
+      var old = APP.querySelector('#' + x[0]); if (!old) return;
+      var tmp = document.createElement('div'); tmp.innerHTML = x[1]();
+      if (tmp.children.length === 1) old.replaceWith(tmp.firstElementChild);
+    });
+    fitOpenGame(); cachedImgs(APP); fitNames();
+    window.scrollTo(0, y);
+  }
   function rerender(keepY) { var y = window.scrollY; render(); if (keepY) window.scrollTo(0, y); }
   // phones: move the portrait trophy loop so its crest (40 % down the frame) sits midway between the tagline and the vote tabs
   function alignHero() {
@@ -1389,7 +1401,7 @@
     if (t.hasAttribute('data-x')) { var lx = t.closest('.hc'); if (lx) expandCard(lx, !S.hx); return; }
     if (t.hasAttribute('data-bt')) { var lb = t.closest('.hc'); if (lb) setBallot(lb, t.getAttribute('data-bt')); return; }
     if (t.hasAttribute('data-go')) { ev.preventDefault(); go(t.getAttribute('data-go')); return; }
-    if (t.hasAttribute('data-award')) { S.award = t.getAttribute('data-award'); S.oa = true; S.team = null; rerender(true); return; }
+    if (t.hasAttribute('data-award')) { if (S.award === t.getAttribute('data-award')) return; S.award = t.getAttribute('data-award'); S.oa = true; S.team = null; redrawAward(); return; }   // the active tab again: nothing to redraw
     if (t.hasAttribute('data-game')) { gameToggle(t.getAttribute('data-game'), t); return; }
   });
   // jump bar highlights the section in view
