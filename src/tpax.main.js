@@ -88,7 +88,7 @@
   // ------------------------------------------------------------------ sections
   function nav() {
     var items = phase() === 'results'
-      ? [['winners', 'Winners'], ['standings', 'Standings'], ['total7', 'Total 7s'], ['jury', 'All votes'], ['how', 'How it works'], ['legacy', 'Legacy'], ['h2h', 'T7 H2H']]
+      ? [['winners', 'Winners'], ['standings', 'Standings'], ['total7', 'Total 7s'], ['jury', 'All votes'], ['h2h', 'T7 H2H'], ['how', 'How it works'], ['legacy', 'Legacy']]
       : [['votes', 'Votes'], ['how', 'How it works'], ['legacy', 'Legacy'], ['h2h', 'T7 H2H']];
     return '<nav class="nav" aria-label="On this page"><div class="wrap"><a class="nav-logo" href="#tpx-' + items[0][0] + '" data-go="' + items[0][0] + '" aria-label="TPA X, back to the top"><img src="' + img('badge_outline.png') + '" alt="" width="39" height="34"></a>' +
       '<div class="nav-links">' + items.map(function (it, i) {
@@ -534,8 +534,52 @@
     var h = fld.offsetHeight; fld.style.zoom = Math.max(0.7, (h - x) / h).toFixed(3);
   }
   var IGI = '<svg class="igi" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5.2" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4.1" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.3" cy="6.7" r="1.3" fill="currentColor"/></svg>';
+  // STAGING ONLY (user 12-11): games still to be played get imaginary results, marked Placeholder, so the champions block
+  // can be designed before the finals. D.preview is false in the public data, so these never go out.
+  var H2H_PH = { 'm-sf2': [46, 54], 'm-f': [57, 43], 'm-bf': [55, 45], 'w-sf2': [56, 44], 'w-f': [61, 39] };
+  function h2hGames(a) {
+    var games = D.h2h[a] || [];
+    if (!(D.preview && phase() === 'results')) return games;
+    var won = {}, FEED = { sf1: ['qf1', 'qf2'], sf2: ['qf3', 'qf4'], f: ['sf1', 'sf2'] };
+    return games.map(function (g) {
+      var x = Object.assign({}, g), r = x.id.split('-')[1], fd = FEED[r];
+      if (fd) { x.a = x.a || won[fd[0]]; x.b = x.b || won[fd[1]]; }
+      if (r === 'bf') x.a = x.a || won.f;
+      if (x.state !== 'result' && x.a && x.b && team(x.a) && team(x.b)) {
+        var sc = H2H_PH[x.id] || [52, 48];
+        Object.assign(x, { state: 'result', pa: sc[0], pb: sc[1], winner: sc[0] >= sc[1] ? x.a : x.b, ph: true });
+      }
+      if (x.state === 'result') won[r] = x.winner;
+      return x;
+    });
+  }
+  // the champion of an award: the winner of the last round (the men's bonus final v the Timeless 7, the women's final)
+  function champion(a) {
+    var gs = h2hGames(a), last = gs.filter(function (g) { return g.round === 'bf'; })[0] || gs.filter(function (g) { return g.round === 'f'; })[0];
+    if (!last || last.state !== 'result' || !last.winner || !team(last.winner)) return null;
+    var k = last.winner, path = gs.filter(function (g) { return g.state === 'result' && (g.a === k || g.b === k); });
+    return { a: a, k: k, T: team(k), path: path, ph: path.some(function (g) { return g.ph; }) };
+  }
+  // results (user 12-11): the two winning Total 7s, big, above the fixtures: the line-up on the field, the road to the title
+  function champs() {
+    var cs = ['w', 'm'].map(champion).filter(Boolean); if (!cs.length) return '';
+    var RN = { qf: 'Quarter-final', sf: 'Semi-final', f: 'Final', bf: 'Bonus final' };
+    return '<div class="champs" role="group" aria-label="The Head-to-Head champions">' + cs.map(function (c) {
+      var T = c.T, tp = T.line.filter(function (p) { return p.tp; })[0], kind = /Timeless/i.test(T.label) ? 'Timeless 7' : 'Total 7';
+      var who = (c.a === 'w' ? 'Women' : 'Men');
+      var road = c.path.map(function (g) {
+        var me = g.a === c.k, o = team(me ? g.b : g.a), mine = me ? g.pa : g.pb;
+        return '<li class="cp' + (g.ph ? ' ph' : '') + '"><span class="cp-r">' + RN[g.round] + '</span><span class="cp-o">v ' + e(o.year) + (/Timeless/i.test(o.label) ? '<small>Timeless</small>' : '') + '</span>' +
+          '<b>' + mine + '<small>%</small></b><span class="cp-s" aria-hidden="true"><i style="width:' + mine + '%"></i></span></li>';
+      }).join('');
+      return '<article class="champ" aria-label="' + e(who + '’s champion: the ' + kind + ' of ' + T.year) + '">' + (c.ph ? '<span class="ex">Placeholder · dashed = imaginary result</span>' : '') +
+        '<header class="ch-h"><span class="ch-k">' + who + ' · H2H Champion</span><b>' + e(T.year) + '</b><strong>' + kind + (tp ? '<small>Total Player ' + e(tp.n) + '</small>' : '') + '</strong></header>' +
+        '<div class="pitch ch-f"><div class="half b ch"><span class="goal" aria-hidden="true"></span>' + SLOTS.map(function (pos) { return fieldNode(T, pos, 'b'); }).join('') + '</div></div>' +
+        '<ol class="ch-road" aria-label="The road to the title">' + road + '</ol></article>';
+    }).join('') + '</div>';
+  }
   function h2h() {
-    var a = S.award, games = D.h2h[a] || [], pool = D.h2hPool[a] || [], X = D.preview && D.h2hSample && D.h2hSample[a];
+    var a = S.award, games = h2hGames(a), pool = D.h2hPool[a] || [], X = D.preview && D.h2hSample && D.h2hSample[a];
     if (S.oa) S.open = autoGame(games, X);
     var rounds = [['qf', 'Quarter-finals'], ['sf', 'Semi-finals'], ['f', 'Final'], ['bf', 'Bonus final · v the 2020 Timeless 7']];
     var yl = function (T) { return e(T.year) + (/Timeless/i.test(T.label) ? '<small>Timeless</small>' : ''); };
@@ -548,7 +592,7 @@
           var st0 = g.state === 'draw' ? 'Draw to come' : (g.date ? 'Next · ' + day(g.date) : (g.note || 'Next'));
           return '<li><div class="game off nt"><span class="yr">' + e(g.label) + '</span><span class="st">' + e(st0) + '</span></div></li>';
         }
-        var open = S.open === g.id, done = g.state === 'result', live = g.state === 'live', closed = g.state === 'closed', ex = g.demo ? '<span class="ex">Example</span>' : '';   // closed: the 24 h poll is over, the result is not in yet
+        var open = S.open === g.id, done = g.state === 'result', live = g.state === 'live', closed = g.state === 'closed', ex = g.demo ? '<span class="ex">Example</span>' : g.ph ? '<span class="ex">Placeholder</span>' : '';   // closed: the 24 h poll is over, the result is not in yet
         var head;
         if (done) {   // decided: the bar becomes the vote split
           var aw = g.winner === g.a;
@@ -570,10 +614,12 @@
     var teamsLine = '<div class="teams" role="group" aria-label="Total 7s in the draw">' + pool.map(function (k) {
       return '<button type="button" data-team="' + e(k) + '" aria-expanded="' + (S.team === k) + '">' + e(team(k).year) + (/Timeless/i.test(team(k).label) ? '<small>Timeless</small>' : '') + '<i aria-hidden="true">+</i></button>';
     }).join('') + '</div>' + (S.team && pool.indexOf(S.team) >= 0 ? teamPanel(S.team) : '');
+    var ch = phase() === 'results' ? champs() : '';
     return '<section class="addon" id="tpx-h2h" aria-labelledby="tpx-h2h-h"><div class="wrap"><div class="paper">' +
       '<div class="chips"><span class="chip-red">Add-on</span><span class="chip-ink">TPA X</span></div>' +
       '<h2 class="h2" id="tpx-h2h-h">T7<br>Head-to-Head</h2>' +
-      '<p class="lede">The great Total 7s of the past face off. You pick the winners in our Instagram Stories.</p>' +
+      (ch ? '<p class="lede">The great Total 7s of the past faced off in our Instagram Stories. You picked the champions.</p>' + ch
+        : '<p class="lede">The great Total 7s of the past face off. You pick the winners in our Instagram Stories.</p>') +
       seg('Award') + '<span class="eyebrow" style="color:#4a4d52">In the draw</span>' + teamsLine + body +
       '</div></div></section>';
   }
@@ -609,23 +655,24 @@
     a: { GK: [50, 10], CB: [50, 41], RW: [14, 21], LW: [86, 21], RD: [25, 65], LD: [75, 65], CF: [50, 80] },
     b: { CF: [50, 20], LD: [25, 35], RD: [75, 35], CB: [50, 59], LW: [14, 68], RW: [86, 68], GK: [50, 89] }
   };
+  function fieldNode(T, pos, side) {
+    var p = T.line.filter(function (x) { return x.pos === pos; })[0], at = SPOTS[side][pos]; if (!p || !at) return '';
+    var ring = p.ph ? '<img src="' + img('t7p/' + p.id + '.webp') + '" alt="" decoding="async" width="60" height="60">' : '<span>' + e(initials(p.n)) + '</span>';
+    var edge = at[0] <= 20 ? ' el' : at[0] >= 80 ? ' er' : '';   // near a sideline the name tag opens inwards
+    // a shorter field (small screens) keeps rings and names inside their half
+    var top = at[1] + '%';
+    // (in ring sizes: the ring keeps 4px from the edge, a name below it needs half a ring + gap + one line)
+    if (side === 'a' && at[1] <= 25) top = 'max(' + top + ',calc(var(--rr) / 2 + 4px))';   // GK and wings near the top edge: the ring stays inside
+    else if (side === 'a' && at[1] >= 60) top = 'min(' + top + ',calc(100% - var(--rr) / 2 - 26px))';
+    else if (side === 'b' && pos === 'GK') top = 'min(' + top + ',calc(100% - var(--rr) / 2 - 4px))';
+    else if (side === 'b' && at[1] >= 65) top = 'min(' + top + ',calc(100% - var(--rr) / 2 - 26px))';   // the wings near the bottom edge: the name stays inside
+    return '<button type="button" class="fnode' + (pos === 'GK' ? ' gk' : '') + edge + '" data-fp aria-expanded="false" aria-label="' + e(p.n + ', ' + pos) + '" style="left:' + at[0] + '%;top:' + top + '">' +
+      '<span class="ring">' + ring + '<i>' + pos + '</i></span><b>' + e(p.l) + '</b><span class="full" aria-hidden="true">' + (p.nat ? flag(p.nat) : '') + '<span>' + e(p.n) + '</span></span></button>';
+  }
   function field(g, lab) {
     var A = team(g.a), B = team(g.b), done = g.state === 'result', aw = done && g.winner === g.a, bw = done && g.winner === g.b;
     var kind = function (T) { return /Timeless/i.test(T.label) ? 'Timeless 7' : 'Total 7'; };
-    var node = function (T, pos, side) {
-      var p = T.line.filter(function (x) { return x.pos === pos; })[0], at = SPOTS[side][pos]; if (!p || !at) return '';
-      var ring = p.ph ? '<img src="' + img('t7p/' + p.id + '.webp') + '" alt="" decoding="async" width="60" height="60">' : '<span>' + e(initials(p.n)) + '</span>';
-      var edge = at[0] <= 20 ? ' el' : at[0] >= 80 ? ' er' : '';   // near a sideline the name tag opens inwards
-      // a shorter field (small screens) keeps rings and names inside their half
-      var top = at[1] + '%';
-      // (in ring sizes: the ring keeps 4px from the edge, a name below it needs half a ring + gap + one line)
-      if (side === 'a' && at[1] <= 25) top = 'max(' + top + ',calc(var(--rr) / 2 + 4px))';   // GK and wings near the top edge: the ring stays inside
-      else if (side === 'a' && at[1] >= 60) top = 'min(' + top + ',calc(100% - var(--rr) / 2 - 26px))';
-      else if (side === 'b' && pos === 'GK') top = 'min(' + top + ',calc(100% - var(--rr) / 2 - 4px))';
-      else if (side === 'b' && at[1] >= 65) top = 'min(' + top + ',calc(100% - var(--rr) / 2 - 26px))';   // the wings near the bottom edge: the name stays inside
-      return '<button type="button" class="fnode' + (pos === 'GK' ? ' gk' : '') + edge + '" data-fp aria-expanded="false" aria-label="' + e(p.n + ', ' + pos) + '" style="left:' + at[0] + '%;top:' + top + '">' +
-        '<span class="ring">' + ring + '<i>' + pos + '</i></span><b>' + e(p.l) + '</b><span class="full" aria-hidden="true">' + (p.nat ? flag(p.nat) : '') + '<span>' + e(p.n) + '</span></span></button>';
-    };
+    var node = fieldNode;
     var half = function (T, side, win, lose, pc) {
       return '<div class="half ' + side + (win ? ' win' : '') + (lose ? ' lose' : '') + '"><span class="goal" aria-hidden="true"></span>' +
         SLOTS.map(function (pos) { return node(T, pos, side); }).join('') +
@@ -1203,7 +1250,7 @@
   function render() {
     var res = phase() === 'results';
     var html = nav() +
-      (res ? opener() + standings() + total7s() + votesSection() + how() + legacy() + h2h() + partners() + hof() + follow(true)
+      (res ? opener() + standings() + total7s() + votesSection() + h2h() + how() + legacy() + partners() + hof() + follow(true)   // How it works + Road to TPA X near the foot, above More from Total Waterpolo (user 12-11)
            : heroVote() + how() + legacy() + h2h() + partners() + hof() + follow(false)) +
       (D.preview ? '<div class="notice">Preview · data from the award sheet on ' + e(day(D.updated)) + '. The ' + live().length + ' votes entered so far are shown as posted.</div>' : '');   // at the foot, so the fold matches the live page
     APP.innerHTML = html;
