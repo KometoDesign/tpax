@@ -914,9 +914,12 @@ return true;
 function measure() {
 if (!stage.isConnected) return;
 if (stage.querySelector('.op-win.on,.op-win:focus-visible,.op-win:hover')) return;
-var pair = stage.querySelector('.op-pair'); if (pair) pair.style.height = '';
+var pair = stage.querySelector('.op-pair'), cards = stage.querySelectorAll('.op-win');
+if (pair) pair.style.height = '';
+Array.prototype.forEach.call(cards, function (w) { w.style.minHeight = ''; });
 fit();
 if (pair) pair.style.height = pair.offsetHeight + 'px';
+Array.prototype.forEach.call(cards, function (w) { w.style.minHeight = w.offsetHeight + 'px'; });
 var r = stage.getBoundingClientRect(), wins = stage.querySelectorAll('.op-win'), neon = stage.querySelector('.op-neon'), slab = stage.querySelector('.op-slab');
 if (!r.width || !slab || !neon) return;
 geo.cx = Array.prototype.map.call(wins, function (w) { var b = w.getBoundingClientRect(); return (b.left + b.width / 2 - r.left) / r.width; });
