@@ -1109,8 +1109,9 @@
           '<span class="hc-frame">' + photo('jurors', j.id, j.photo, j.n, 'hc-ph', false, j.fy) + '</span>' +
           '<span class="sx-id"><span class="sx-txt">' +
             (j.f && j.l ? '<span class="sx-fn">' + e(j.f) + '</span><strong>' + e(j.l) + '</strong>' : '<strong>' + e(j.n) + '</strong>') +
-            '<span class="sx-pos">' + (w.tp ? '<span class="sx-tpt">Total Player</span>' : '') + e(SLOTNAME[w.slot] || w.slot) + '</span>' +   // below the name (user 12-11)
-            '<span class="sx-role">' + role + '</span></span><span class="sx-ico">' + ico + '</span></span></article></li>';
+            '<span class="sx-role">' + role + '</span>' +   // the juror's role right under the name, then what they did with the player (user 12-11)
+            '<span class="sx-pos">Picked ' + (a === 'w' ? 'her' : 'him') + ' at ' + e((SLOTNAME[w.slot] || w.slot).toLowerCase()) + '</span>' +
+            (w.tp ? '<span class="sx-tpw"><span class="sx-tpt">Total Player</span></span>' : '') + '</span><span class="sx-ico">' + ico + '</span></span></article></li>';
     }).join('');
     var pic = p.photo ? '<img src="' + img('players/' + pid + '.webp') + '" alt="" decoding="async" style="object-position:50% ' + (p.fy || 30) + '%">' : '<span class="ph" aria-hidden="true">' + e(initials(p.n)) + '</span>';
     return '<div class="sx"><div class="sx-in"><div class="sx-pic" role="img" aria-label="' + e(p.n) + '">' + pic + '</div>' +
