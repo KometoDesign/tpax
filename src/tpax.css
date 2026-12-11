@@ -462,6 +462,8 @@
 .sx-jury{min-width:0;display:flex;flex-direction:column;gap:8px}
 .sx-h{margin:0;font:700 13px/1.3 var(--sans);letter-spacing:.06em;text-transform:uppercase;color:#cfd3d8}
 .sx-h b{font:800 20px/1 var(--cond);color:#fff}
+.sx-h > span{display:block}.sx-h .sx-tp{margin-top:3px;white-space:nowrap}
+@media (min-width:600px){.sx-h > span{display:inline}.sx-h .sx-tp{margin-top:0}.sx-h .sx-tp::before{content:" · ";color:#cfd3d8}}
 .sx-tp{color:#ff4d68}
 .sx-row{--cw:158px;display:flex;gap:10px;margin:0 -16px;padding:4px 16px 8px;list-style:none;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain;scroll-padding-inline:16px}
 .sx-row::-webkit-scrollbar{display:none}

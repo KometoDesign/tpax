@@ -1218,8 +1218,9 @@
     }).join('');
     // no second photo (user 12-11): the row's own avatar grows instead, the jurors come below
     return '<div class="sx"><div class="sx-in">' +
-      '<div class="sx-jury"><p class="sx-h"><b>' + who.length + '</b> juror' + (who.length === 1 ? '' : 's') + ' picked ' + e(p.f || p.n) +
-        (tps ? ' · <span class="sx-tp">' + tps + '× Total Player</span>' : '') + '</p>' +
+      // two whole parts (user 12-11): never "10× TOTAL / PLAYER" across a line break; phones get one line each
+      '<div class="sx-jury"><p class="sx-h"><span class="sx-who"><b>' + who.length + '</b> juror' + (who.length === 1 ? '' : 's') + ' picked ' + e(p.f || p.n) + '</span>' +
+        (tps ? '<span class="sx-tp">' + tps + '× Total Player</span>' : '') + '</p>' +
         '<ul class="sx-row" aria-label="Jurors who picked ' + e(p.n) + '">' + cards + '</ul></div></div></div>';
   }
   function toggleStand(li) {
