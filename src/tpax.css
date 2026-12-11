@@ -877,11 +877,19 @@ sup.ast{margin-left:1px;font-size:.95em;font-weight:700;line-height:0;color:#ff4
 @media (max-width:599px){.reel{margin-left:-18px;margin-right:-18px;padding-left:4px;padding-right:4px}.reel.tight{padding-left:4px;padding-right:4px}}
 
 /* ---------- H2H champions (results, user 12-11): the two winning Total 7s above the fixtures ---------- */
-.champs{display:grid;gap:22px;margin:0 0 10px}
-.champ{position:relative;background:var(--ink);color:#fff;padding:20px 14px 16px;display:grid;gap:14px;box-shadow:8px 8px 0 var(--red)}
+.champs{display:grid;gap:22px;margin:0 0 10px;container-type:inline-size}
+.champ{position:relative;background:var(--ink);color:#fff;padding:0 14px 16px;display:grid;gap:14px;box-shadow:inset 0 0 0 2px var(--red),0 0 0 1px rgba(255,64,96,.35),0 0 26px 2px rgba(225,25,55,.45),8px 8px 0 var(--red)}
+.champ > .ex{z-index:2}
+/* the champions banner: full card width, red, CHAMPIONS big, the TPA X badge on the right */
+.ch-band{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 -14px;padding:20px 14px 14px;background:linear-gradient(100deg,#c8102e,var(--red) 55%,#ff3355);position:relative;overflow:hidden}
+.ch-band::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(115deg,rgba(255,255,255,0) 0 18px,rgba(255,255,255,.06) 18px 19px);pointer-events:none}
+.ch-band > div{min-width:0}
+.ch-band span{display:block;font:700 11px/1.1 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:#fff;opacity:.92}
+.ch-band b{display:block;margin-top:4px;font:italic 800 clamp(44px,14cqi,68px)/.82 var(--cond);letter-spacing:-.005em;text-transform:uppercase;color:#fff;text-shadow:0 2px 0 rgba(0,0,0,.18)}
+.ch-band img{flex:0 0 auto;width:62px;height:auto;filter:drop-shadow(0 2px 6px rgba(0,0,0,.25))}
+.ch-h strong em{display:block;margin-top:5px;font:700 12px/1.15 var(--sans);font-style:normal;letter-spacing:.06em;text-transform:uppercase;color:#ff4d68}
 .champ > .ex{left:12px}
 .ch-h{display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:12px;align-items:end}
-.ch-k{grid-column:1 / -1;margin-bottom:8px;font:700 11px/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:#ff4d68}
 .ch-h > b{font:italic 800 68px/.78 var(--cond);letter-spacing:-.01em;color:var(--red)}
 .ch-h strong{display:block;font:700 20px/1 var(--cond);letter-spacing:.04em;text-transform:uppercase}
 .ch-h strong small{display:block;margin-top:5px;font:600 12px/1.15 var(--sans);letter-spacing:0;text-transform:none;color:#c9ccd1}
@@ -899,9 +907,11 @@ sup.ast{margin-left:1px;font-size:.95em;font-weight:700;line-height:0;color:#ff4
 .cp > b small{font-size:.55em}
 .cp-s{height:4px;background:#2c2e33;border-radius:2px;overflow:hidden}.cp-s i{display:block;height:100%;background:var(--red)}
 @media (min-width:700px){
-  .champ{grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);grid-template-rows:auto 1fr;column-gap:20px;padding:22px 20px 20px}
-  .champ .ch-f{grid-column:1;grid-row:1 / span 2;align-self:center}
-  .champ .ch-h{grid-column:2;grid-row:1}
-  .champ .ch-road{grid-column:2;grid-row:2;align-self:end;grid-template-columns:1fr 1fr}
+  .champ{grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);grid-template-rows:auto auto 1fr;column-gap:20px;padding:0 20px 20px}
+  .ch-band{grid-column:1 / -1;margin:0 -20px;padding:22px 20px 16px}
+  .ch-band b{font-size:84px}.ch-band span{font-size:12px}.ch-band img{width:84px}
+  .champ .ch-f{grid-column:1;grid-row:2 / span 2;align-self:center}
+  .champ .ch-h{grid-column:2;grid-row:2}
+  .champ .ch-road{grid-column:2;grid-row:3;align-self:end;grid-template-columns:1fr 1fr}
   .ch-h > b{font-size:84px}
 }

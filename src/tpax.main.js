@@ -573,8 +573,13 @@
         return '<li class="cp' + (g.ph ? ' ph' : '') + '"><span class="cp-r">' + RN[g.round] + '</span><span class="cp-o">v ' + e(o.year) + '</span><span class="cp-t">' + (/Timeless/i.test(o.label) ? 'Timeless' : '') + '</span>' +
           '<b>' + mine + '<small>%</small></b><span class="cp-s" aria-hidden="true"><i style="width:' + mine + '%"></i></span></li>';
       }).join('');
-      return '<article class="champ" aria-label="' + e(who + '’s champion: the ' + kind + ' of ' + T.year) + '">' + (c.ph ? '<span class="ex">Placeholder · dashed = imaginary result</span>' : '') +
-        '<header class="ch-h"><span class="ch-k">' + who + ' · H2H Champion</span><b>' + e(T.year) + '</b><strong>' + kind + (tp ? '<small>Total Player ' + e(tp.n) + '</small>' : '') + '</strong></header>' +
+      // how many editions were in the draw (men 2017–2025 incl. the 2020 Timeless 7 = 9, women 2018–2025 = 8)
+      var eds = {}; h2hGames(c.a).forEach(function (g) { if (g.a) eds[g.a] = 1; if (g.b) eds[g.b] = 1; });
+      var n = Object.keys(eds).length;
+      // user 12-11: right away clear these are THE champions, the best Total 7 of all the past editions: a red banner on top
+      return '<article class="champ" aria-label="' + e(who + '’s T7 Head-to-Head champions: the ' + kind + ' of ' + T.year + ', the best of ' + n + ' editions') + '">' + (c.ph ? '<span class="ex">Placeholder · dashed = imaginary result</span>' : '') +
+        '<div class="ch-band"><div><span>' + who + '’s T7 Head-to-Head</span><b>Champions</b></div><img src="' + img('badge.png') + '" alt="" width="136" height="119" loading="lazy"></div>' +
+        '<header class="ch-h"><b>' + e(T.year) + '</b><strong>' + kind + '<em>The best of the last ' + n + ' editions</em>' + (tp ? '<small>Total Player ' + e(tp.n) + '</small>' : '') + '</strong></header>' +
         '<div class="pitch ch-f"><div class="half b ch"><span class="goal" aria-hidden="true"></span>' + SLOTS.map(function (pos) { return fieldNode(T, pos, 'b'); }).join('') + '</div></div>' +
         '<ol class="ch-road" aria-label="The road to the title">' + road + '</ol></article>';
     }).join('') + '</div>';
