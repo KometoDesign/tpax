@@ -456,10 +456,11 @@
     var cell = function (slot) {
       var pid = picks[slot]; if (!pid) return '<div class="tile"><div class="photo"><span class="ph">' + slot + '</span></div></div>';
       var p = P(pid), tp = slot === tpSlot;
+      var bx = bench && bench[slot];
       var t = '<div class="tile' + (tp ? ' tp' : '') + '">' + photo('players', pid, p.photo, p.n, '', !!compact, compact ? p.fy : 0, 'm') + '<div class="shade"></div>' +
-        (tp ? '<span class="tag">' + e(tag || 'Total Player') + '</span>' : '') +
+        (tp ? '<span class="tag">' + e(tag || 'Total Player') + '</span>' : '') + (bx ? '<div class="tfoot">' : '') +
         '<div class="meta"><span class="ids">' + tip(flag(p.nat), NATS[p.nat] || p.nat) + tip(crest(p.crest, p.club), p.club) + '</span>' +
-        '<span class="plate"><i>' + slot + '</i><b>' + e(p.l) + '</b></span></div></div>';
+        '<span class="plate"><i>' + slot + '</i><b>' + e(p.l) + '</b></span></div>' + (bx ? '</div>' : '') + '</div>';
       // results Total 7s (user 12-11): a tile opens downwards to show the bench, the next two best at that position
       return bench && bench[slot] ? '<div class="tcell" tabindex="0" role="button" aria-expanded="false" data-t7b="' + slot + '" aria-label="' + e(p.n + ', ' + (SLOTNAME[slot] || slot) + ': show the next best') + '">' + t + '</div>' : t;
     };
@@ -1075,7 +1076,7 @@
     var a = S.award, t = D.total7[a] || {}, lead = (D.total7Leader || {})[a];
     var body = Object.keys(t).length ? formation(t, lead, [a === 'w' ? 'Women’s' : 'Men’s', 'Total 7'], ['Season', D.season], 'Total Player', false, (D.total7Bench || {})[a]) : '<div class="empty">The ' + awardWord(a) + ' Total 7 goes up on ' + e(longDay(D.resultsDate)) + '.</div>';
     return '<section class="sec" id="tpx-total7" aria-labelledby="tpx-t7-h"><div class="wrap stack"><h2 class="h2" id="tpx-t7-h">The Total 7s</h2>' + seg('Award', '’s award') +
-      '<div style="max-width:560px">' + body + '</div><span style="font-size:13px;color:#9aa0a6">Season ' + e(D.season) + '</span></div></section>';
+      '<div class="t7wrap" style="max-width:560px">' + body + '</div><span style="font-size:13px;color:#9aa0a6">Season ' + e(D.season) + '</span></div></section>';
   }
   // the bench under an opened Total 7 tile: the Total 7 player's points at the position, then the next two (built on the first tap)
   function benchDetail(slot, a) {
@@ -1089,11 +1090,26 @@
     return '<div class="bn"><div class="bn-in"><p class="bn-h"><b>' + b.pts + ' pts</b> in total</p>' +
       (b.subs.length ? '<p class="bn-k">Next best at ' + e(SLOTNAME[slot] || slot) + '</p><ol>' + b.subs.map(row).join('') + '</ol>' : '<p class="bn-k">No other votes here</p>') + '</div></div>';
   }
+  // the opened tile grows INSIDE the grid (user 12-11): its column and row widen, the others give way, the grid keeps its
+  // size and its gutters; the bench sits in the grown tile under the name
+  var T7POS = { GK: [2, 1], LW: [1, 2], CF: [2, 2], RW: [3, 2], LD: [1, 3], CB: [2, 3], RD: [3, 3] };
   function toggleBench(c) {
-    var open = !c.classList.contains('open'), a = S.award;
-    Array.prototype.forEach.call(APP.querySelectorAll('.form.bx .tcell.open'), function (x) { if (x !== c) { x.classList.remove('open'); x.setAttribute('aria-expanded', 'false'); } });
-    if (open && !c.querySelector('.bn')) c.insertAdjacentHTML('beforeend', benchDetail(c.getAttribute('data-t7b'), a));
-    void c.offsetHeight; c.classList.toggle('open', open); c.setAttribute('aria-expanded', String(open));
+    var open = !c.classList.contains('open'), a = S.award, form = c.parentNode, slot = c.getAttribute('data-t7b');
+    Array.prototype.forEach.call(form.querySelectorAll('.tcell.open'), function (x) { if (x !== c) { x.classList.remove('open'); x.setAttribute('aria-expanded', 'false'); } });
+    if (!open) form.classList.remove('grow');
+    if (open && !c.querySelector('.bn')) c.querySelector('.tfoot').insertAdjacentHTML('beforeend', benchDetail(slot, a));
+    function set(on) {
+      c.classList.toggle('open', on); c.setAttribute('aria-expanded', String(on)); form.classList.toggle('grow', on);
+      if (on) { form.setAttribute('data-oc', T7POS[slot][0]); form.setAttribute('data-or', T7POS[slot][1]); }
+      else { form.removeAttribute('data-oc'); form.removeAttribute('data-or'); }
+    }
+    if (open) {   // the photo takes the top of the grown tile, the name + bench the rest: measure the bench at the final size
+      var was = form.querySelector('.tcell.open') || null;
+      form.classList.add('nofx'); set(true); void form.offsetHeight;
+      c.style.setProperty('--fh', (c.querySelector('.tfoot').offsetHeight + 14) + 'px');
+      set(false); void form.offsetHeight; form.classList.remove('nofx'); void form.offsetHeight;
+    }
+    set(open);
   }
 
   // the ranking list, right after the winners (user 12-11): top 10, then "Show all" for every named player; flag + crest on the

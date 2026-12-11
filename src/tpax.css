@@ -213,34 +213,57 @@
 .form.sq .tile{aspect-ratio:1/1}
 .form.sq{gap:14px 6px}
 .tile.void{pointer-events:none}
-/* results Total 7s: a tile opens downwards to its bench (user 12-11); the row grows, the other tiles keep their size */
-.form.bx{align-items:start}
-.tcell{position:relative;cursor:pointer;outline:0;border-radius:3px;transition:opacity .3s ease,transform .3s var(--ease,ease)}
-.tcell .tile{transition:box-shadow .3s ease}
-.tcell:focus-visible .tile,.tcell.open .tile:not(.tp){box-shadow:inset 0 0 0 2px #fff}
-.form.bx:has(.tcell.open) .tcell:not(.open){opacity:.5}
-.bn{display:grid;grid-template-rows:0fr;transition:grid-template-rows .4s var(--ease,cubic-bezier(.2,.75,.2,1));cursor:default}
-.tcell.open .bn{grid-template-rows:1fr}
-.bn-in{min-height:0;overflow:hidden;background:#16171a;box-shadow:inset 0 2px 0 var(--red);border-radius:0 0 3px 3px}
-.tcell.open .bn-in{padding:8px 6px 6px}
+/* results Total 7s (user 12-11): a tapped tile grows INSIDE the grid. The grid keeps its size (as tall as three 4:5 rows)
+   and its gutters; the open tile's column and row widen to 1.8fr, the others give way to .6fr, so every tile keeps
+   about its 4:5 shape; the bench appears in the grown tile under the name */
+.t7wrap{container-type:inline-size}
+.form.bx{grid-template-columns:1fr 1fr 1fr;grid-template-rows:1fr 1fr 1fr;height:calc(125cqi + 13px);
+  transition:grid-template-columns .55s var(--ease,cubic-bezier(.2,.75,.2,1)),grid-template-rows .55s var(--ease,cubic-bezier(.2,.75,.2,1))}
+.form.bx > .tile,.form.bx .tcell,.form.bx .tcell > .tile{aspect-ratio:auto;height:100%;min-height:0;min-width:0}
+.form.bx[data-oc="1"]{grid-template-columns:1.8fr .6fr .6fr}.form.bx[data-oc="2"]{grid-template-columns:.6fr 1.8fr .6fr}.form.bx[data-oc="3"]{grid-template-columns:.6fr .6fr 1.8fr}
+.form.bx[data-or="1"]{grid-template-rows:1.8fr .6fr .6fr}.form.bx[data-or="2"]{grid-template-rows:.6fr 1.8fr .6fr}.form.bx[data-or="3"]{grid-template-rows:.6fr .6fr 1.8fr}
+.tcell{position:relative;cursor:pointer;outline:0;border-radius:3px}
+.tcell > .tile{overflow:hidden}
+.tcell > .tile.tp{overflow:visible}
+.tcell:focus-visible > .tile{box-shadow:inset 0 0 0 2px #fff}
+.tile .tfoot{position:absolute;left:5px;right:5px;bottom:6px;z-index:2;display:flex;flex-direction:column;gap:6px}
+.tile .tfoot .meta{position:static}
+/* grown: the photo on top, the name and the bench below it on the dark card (measured as --fh) */
+.tcell > .tile{background:#16171a}
+.tcell > .tile > .photo{transition:bottom .55s var(--ease,cubic-bezier(.2,.75,.2,1))}
+.tcell.open > .tile > .photo{bottom:var(--fh,50%)}
+.tcell.open > .tile > .photo img{object-position:50% 32%}
+.tcell .shade{transition:opacity .4s ease}
+.tcell.open .shade{opacity:0}
+.form.bx.nofx,.form.bx.nofx .bn,.form.bx.nofx .photo{transition:none !important}
+.tile.tp .bn .photo{background:#111}.tile.tp .bn .photo img{mix-blend-mode:normal;filter:grayscale(1) contrast(1.12) brightness(.96)}
+/* the tiles that gave way keep only their position tag; the labels shrink with their column */
+.form.grow .tcell:not(.open) .ids,.form.grow .tcell:not(.open) .plate b{opacity:0;width:0;padding:0;overflow:hidden}
+.form.grow .tcell:not(.open) .tag{font-size:8px;padding:2px 4px 1px;letter-spacing:.04em}
+.form.bx .tile.label{container-type:inline-size;overflow:hidden}
+.form.bx .tile.label b{font-size:min(28px,25cqi)}
+.form.bx .tile.label small{font-size:min(10px,9cqi)}
+.bn{display:grid;grid-template-rows:0fr;opacity:0;transition:grid-template-rows .45s var(--ease,cubic-bezier(.2,.75,.2,1)) .1s,opacity .3s ease .15s;cursor:default}
+.tcell.open .bn{grid-template-rows:1fr;opacity:1}
+.bn-in{min-height:0;overflow:hidden}
 .bn-h{margin:0 0 6px;font:500 11px/1.2 var(--sans);color:#aeb2b8}
 .bn-h b{font:700 15px/1 var(--cond);color:#fff;letter-spacing:.02em}
-.bn-k{margin:0 0 4px;font:700 9px/1 var(--sans);letter-spacing:.08em;text-transform:uppercase;color:#8a9096}
+.bn-k{margin:0 0 4px;font:700 9px/1.15 var(--sans);letter-spacing:.08em;text-transform:uppercase;color:#aeb2b8}
 .bn ol{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:5px}
-.bn li{display:grid;grid-template-columns:auto 30px minmax(0,1fr);align-items:center;gap:5px}
-.bn-n{font:700 13px/1 var(--cond);color:#8a9096;min-width:8px}
-.bn .photo.bn-ph{position:relative;width:30px;height:36px;border-radius:2px;overflow:hidden}
+.bn li{display:grid;grid-template-columns:auto 28px minmax(0,1fr);align-items:center;gap:5px}
+.bn-n{font:700 13px/1 var(--cond);color:#aeb2b8;min-width:8px}
+.bn .photo.bn-ph{position:relative;width:28px;height:34px;border-radius:2px;overflow:hidden}
 .bn-nm{display:flex;flex-direction:column;gap:2px;min-width:0}
 .bn-nm b{font:700 13px/1.05 var(--cond);text-transform:uppercase;color:#fff;overflow-wrap:anywhere}
-.bn-nm small{display:flex;align-items:center;gap:4px;font:600 10px/1 var(--sans);color:#aeb2b8}
+.bn-nm small{display:flex;align-items:center;gap:4px;font:600 10px/1 var(--sans);color:#d3d6da}
 .bn-nm .flag{width:15px;height:10px}
 @media (min-width:600px){
-  .tcell.open .bn-in{padding:10px 10px 8px}
+  .tile .tfoot{left:8px;right:8px;bottom:8px}
   .bn li{grid-template-columns:auto 40px minmax(0,1fr);gap:8px}
   .bn .photo.bn-ph{width:40px;height:48px}
-  .bn-nm b{font-size:16px}.bn-nm small{font-size:11px}.bn-h b{font-size:18px}
+  .bn-nm b{font-size:17px}.bn-nm small{font-size:11px}.bn-h b{font-size:19px}.bn-k{font-size:10px}
 }
-@media (prefers-reduced-motion:reduce){.bn,.tcell{transition:none}}
+@media (prefers-reduced-motion:reduce){.form.bx,.bn,.tcell .shade{transition:none}}
 .tile.tp{overflow:visible}
 .tile.tp::before{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(0deg,rgba(255,51,85,.55) 0%,rgba(255,51,85,0) 45%);z-index:1}
 .tile.tp::after{content:"";position:absolute;left:4%;right:4%;bottom:-5px;height:3px;border-radius:3px;background:#ff4060;box-shadow:0 0 6px 1px rgba(255,64,96,.95),0 0 18px 4px rgba(225,25,55,.7),0 0 38px 10px rgba(225,25,55,.35);z-index:2}
