@@ -72,7 +72,7 @@ PLAYERS = [
     ('Laura Aarts', 'NED', 'CN Catalunya', 'Catalunya.png'), ('Maria Myriokefalitaki', 'GRE', 'Olympiacos', 'Olympiacos.png'), ('Nona Pérez', 'ESP', 'CN Sant Andreu', 'SantAndreu.png'), ('Sofia Giustini', 'ITA', 'Rapallo Pallanuoto', 'Rapallo.png'),   # votes 32-39 (sheet Players tab)
     ('Gergő Fekete', 'HUN', 'Ferencváros', 'Ferencvaros.svg'), ('Vasiliki Plevritou', 'GRE', 'Olympiacos', 'Olympiacos.png'),   # votes 40-42
     ('Bella Markoch', 'RUS', '', ''),   # vote 45; 2025/26 club not in the sheet
-    ('Siya Yan', 'CHN', '', ''),   # vote 43 (Aznar); no photo yet, club not in the sheet
+    ('Siya Yan', 'CHN', '', ''),   # vote 43 (Aznar); photo from the user 13 Dec (Singapore 2025 MVP graphic); club not in the sheet, no crest
 ]
 players = {}
 for name, nat, club, crest in PLAYERS:
