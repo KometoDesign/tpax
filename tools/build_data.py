@@ -191,7 +191,7 @@ jurors += [
       {'GK': 'aguirre-unai', 'LW': 'martinovic-vasilije', 'CF': 'tahull-roger', 'RW': 'mandic-dusan', 'LD': 'jaksic-nikola', 'CB': 'skoumpakis-dimitrios', 'RD': 'argyropoulos-stylianos'}, 'RW', RL('ESP', 'Spain head coach')),
     J('zalanki-gergo', 'Gergő Zalánki', 'Total Player 2023', 'HUN', 28,
       {'GK': 'aguirre-unai', 'LW': 'argyropoulos-stylianos', 'CF': 'kakaris-konstantinos', 'RW': 'mandic-dusan', 'LD': 'munarriz-alberto', 'CB': 'skoumpakis-dimitrios', 'RD': 'sanahuja-bernat'}, 'LW', RL('HUN', 'Total Player 2023')),
-    J('rippon-rebecca', 'Rebecca Rippon', 'Australia head coach', 'AUS', 49,
+    J('rippon-rebecca', 'Rebecca Rippon', 'Australia head coach', 'AUS', 46,
       {'GK': 'longan-amanda', 'LW': 'ausmus-emily', 'CF': 'joustra-kitty-lynn', 'RW': 'van-de-kraats-simone', 'LD': 'neushul-ryann', 'CB': 'crespi-paula', 'RD': 'garda-krisztina'}, 'LD', RL('AUS', 'Australia head coach'), a='w'),
     J('mandic-dusan', 'Dušan Mandić', 'Total Player 2021 and 2024', 'SRB', 29,
       {'GK': 'vogel-soma', 'LW': 'rasovic-strahinja', 'CF': 'kakaris-konstantinos', 'RW': 'nagy-akos', 'LD': 'argyropoulos-stylianos', 'CB': 'jaksic-nikola', 'RD': 'rasovic-viktor'}, 'LD', RL('SRB', 'Total Player 2021 and 2024')),
@@ -249,7 +249,7 @@ jurors += [
 jurors += [
     J('aznar-javier', 'Javier Aznar', 'Sant Andreu head coach', 'ESP', 43,
       {'GK': 'terre-martina', 'CF': 'joustra-kitty-lynn', 'CB': 'rogge-bente', 'LW': 'ausmus-emily', 'LD': 'yan-siya', 'RW': 'andrews-abby', 'RD': 'ortiz-bea'}, 'GK', RL(crest='SantAndreu.png', club='Sant Andreu head coach'), a='w'),
-    J('liosi-kiki', 'Kiki Liosi', 'Vouliagmeni head coach', 'GRE', 46,   # positions not confirmed yet (as in the juror data)
+    J('liosi-kiki', 'Kiki Liosi', 'Vouliagmeni head coach', 'GRE', 49,   # positions not confirmed yet (as in the juror data)
       {'GK': 'terre-martina', 'CF': 'joustra-kitty-lynn', 'CB': 'raney-jordan', 'LW': 'ausmus-emily', 'LD': 'neushul-ryann', 'RW': 'andrews-abby', 'RD': 'xenaki-eleni'}, 'GK', RL(crest='Vouliagmeni.png', club='Vouliagmeni head coach'), a='w'),
 ]
 # 2026-12-11: Total Waterpolo's own media ballot = vote 50, the second-to-last (Granados last)
