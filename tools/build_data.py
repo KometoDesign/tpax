@@ -80,6 +80,7 @@ for name, nat, club, crest in PLAYERS:
     pid = slug(last + ' ' + first)
     players[pid] = {'n': name, 'f': first, 'l': last, 'nat': nat, 'club': club, 'crest': crest,
                     'photo': os.path.exists(os.path.join(IMG, 'players', pid + '.jpg'))}
+players['makarova-maria'].update({'n': 'Mariia Makarova', 'f': 'Mariia'})   # official World Aquatics spelling (user 14 Dec); id kept
 
 # Ballots + Votes sheets (post order = order on the page; posted/ig are filled at go-live)
 # role lines follow the juror posts (Jurors sheet O-S): national team = flag + cover label, club = crest + club label, both = both
