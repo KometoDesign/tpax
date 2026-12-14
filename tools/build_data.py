@@ -67,7 +67,7 @@ PLAYERS = [
     ('Bente Rogge', 'NED', 'ZV De Zaan', 'DeZaan.png'), ('Ekaterina Prokofyeva', 'RUS', 'KINEF Kirishi', 'KINEF.png'),
     # 2026-12-01 batch (votes 26-31): new names; Makarova's 2025/26 club not confirmed in two sources, left empty
     ('Soma Vogel', 'HUN', 'Ferencváros', 'Ferencvaros.svg'), ('Viktor Rašović', 'SRB', 'Radnički Kragujevac', 'RadnickiKragujevac.png'),
-    ('Matteo Iocchi Gratta', 'ITA', 'Pro Recco', 'ProRecco.png'), ('Vasilije Martinović', 'SRB', 'Novi Beograd', 'NoviBeograd.png'), ('Maria Makarova', 'RUS', '', ''), ('Amanda Longan', 'USA', 'NYAC', 'NYAC.png'),
+    ('Matteo Iocchi Gratta', 'ITA', 'Pro Recco', 'ProRecco.png'), ('Vasilije Martinović', 'SRB', 'Novi Beograd', 'NoviBeograd.png'), ('Maria Makarova', 'RUS', 'Uralochka Zlatoust', 'Uralochka.png'), ('Amanda Longan', 'USA', 'NYAC', 'NYAC.png'),
     ('Christina Siouti', 'GRE', 'Olympiacos', 'Olympiacos.png'), ('Unai Biel', 'ESP', 'CN Atlètic-Barceloneta', 'Barceloneta.png'), ('Alessandro Velotto', 'ITA', 'CN Atlètic-Barceloneta', 'Barceloneta.png'),
     ('Laura Aarts', 'NED', 'CN Catalunya', 'Catalunya.png'), ('Maria Myriokefalitaki', 'GRE', 'Olympiacos', 'Olympiacos.png'), ('Nona Pérez', 'ESP', 'CN Sant Andreu', 'SantAndreu.png'), ('Sofia Giustini', 'ITA', 'Rapallo Pallanuoto', 'Rapallo.png'),   # votes 32-39 (sheet Players tab)
     ('Gergő Fekete', 'HUN', 'Ferencváros', 'Ferencvaros.svg'), ('Vasiliki Plevritou', 'GRE', 'Olympiacos', 'Olympiacos.png'),   # votes 40-42
