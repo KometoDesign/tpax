@@ -491,7 +491,7 @@ reel.classList.add('tight'); x = li.offsetHeight - A; if (x <= 0) return;
 var h = fld.offsetHeight; fld.style.zoom = Math.max(0.7, (h - x) / h).toFixed(3);
 }
 var IGI = '<svg class="igi" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5.2" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4.1" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.3" cy="6.7" r="1.3" fill="currentColor"/></svg>';
-var H2H_PH = { 'm-sf2': [46, 54], 'm-f': [57, 43], 'm-bf': [55, 45], 'w-sf2': [56, 44], 'w-f': [61, 39] };
+var H2H_PH = { 'm-f': [57, 43], 'm-bf': [55, 45], 'w-f': [61, 39] };
 function h2hGames(a) {
 var games = D.h2h[a] || [];
 if (!(D.preview && phase() === 'results')) return games;
