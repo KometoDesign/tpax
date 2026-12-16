@@ -1254,6 +1254,11 @@ APP.addEventListener('mouseout', function (ev) { var t = APP._tip; if (t && !(ev
 APP.addEventListener('focusin', function (ev) { var t = ev.target.closest && ev.target.closest('.tip'); if (t) showTip(t); });
 APP.addEventListener('focusout', function (ev) { if (ev.target.closest && ev.target.closest('.tip')) hideTip(); });
 window.addEventListener('scroll', function () { if (TF && TF.classList.contains('show')) { APP._tip = null; hideTip(); } }, { passive: true });
+document.addEventListener('click', function (ev) {
+var path = ev.composedPath ? ev.composedPath() : [];
+Array.prototype.forEach.call(APP.querySelectorAll('.stand li.open'), function (li) { if (path.indexOf(li) < 0) toggleStand(li); });
+Array.prototype.forEach.call(APP.querySelectorAll('.tcell.open'), function (c) { if (path.indexOf(c) < 0) toggleBench(c); });
+});
 APP.addEventListener('click', function (ev) {
 var sa = ev.target.closest('[data-standall]');
 if (sa) { var ol = sa.previousElementSibling, all = !ol.classList.contains('all'); ol.classList.toggle('all', all); sa.setAttribute('aria-expanded', String(all));
