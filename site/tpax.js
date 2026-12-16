@@ -1058,7 +1058,7 @@ return '<li><span class="bn-n">' + (i + 2) + '</span>' + photo('players', x.p, p
 '<span class="bn-id">' + tip(flag(p.nat), NATS[p.nat] || p.nat) + tip(crest(p.crest, p.club), p.club) + '</span></li>';
 };
 return '<div class="bn"><div class="bn-in"><p class="bn-h"><b>' + b.pts + ' pts</b> in total</p>' +
-(b.subs.length ? '<p class="bn-k">Next best at ' + e(SLOTNAME[slot] || slot) + '</p><ol>' + b.subs.map(row).join('') + '</ol>' : '<p class="bn-k">No other votes here</p>') + '</div></div>';
+(b.subs.length ? '<p class="bn-k">Next best ' + (b.side ? 'on the ' + (/^L/.test(slot) ? 'left' : 'right') + ' side' : 'at ' + e(SLOTNAME[slot] || slot)) + '</p><ol>' + b.subs.map(row).join('') + '</ol>' : '<p class="bn-k">No other votes here</p>') + '</div></div>';
 }
 var T7POS = { GK: [2, 1], LW: [1, 2], CF: [2, 2], RW: [3, 2], LD: [1, 3], CB: [2, 3], RD: [3, 3] };
 function toggleBench(c) {
