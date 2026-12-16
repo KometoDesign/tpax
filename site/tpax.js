@@ -1053,7 +1053,7 @@ function benchDetail(slot, a) {
 var b = ((D.total7Bench || {})[a] || {})[slot]; if (!b) return '';
 var row = function (x, i) {
 var p = P(x.p);
-return '<li><span class="bn-n">' + (i + 2) + '</span>' + photo('players', x.p, p.photo, p.n, 'bn-ph', false, p.fy, 's') +
+return '<li><span class="bn-n">' + (i && x.pts !== b.subs[0].pts ? i + 2 : 2) + '</span>' + photo('players', x.p, p.photo, p.n, 'bn-ph', false, p.fy, 's') +
 '<span class="bn-nm"><b>' + e(p.l) + '</b><small>' + x.pts + ' pts</small></span>' +
 '<span class="bn-id">' + tip(flag(p.nat), NATS[p.nat] || p.nat) + tip(crest(p.crest, p.club), p.club) + '</span></li>';
 };
