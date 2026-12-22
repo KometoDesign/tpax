@@ -491,7 +491,6 @@ reel.classList.add('tight'); x = li.offsetHeight - A; if (x <= 0) return;
 var h = fld.offsetHeight; fld.style.zoom = Math.max(0.7, (h - x) / h).toFixed(3);
 }
 var IGI = '<svg class="igi" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5.2" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4.1" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.3" cy="6.7" r="1.3" fill="currentColor"/></svg>';
-var H2H_PH = { 'm-f': [57, 43], 'm-bf': [55, 45], 'w-f': [61, 39] };
 function h2hGames(a) {
 var games = D.h2h[a] || [];
 if (!(D.preview && phase() === 'results')) return games;
@@ -500,19 +499,15 @@ return games.map(function (g) {
 var x = Object.assign({}, g), r = x.id.split('-')[1], fd = FEED[r];
 if (fd) { x.a = x.a || won[fd[0]]; x.b = x.b || won[fd[1]]; }
 if (r === 'bf') x.a = x.a || won.f;
-if (x.state !== 'result' && x.a && x.b && team(x.a) && team(x.b)) {
-var sc = H2H_PH[x.id] || [52, 48];
-Object.assign(x, { state: 'result', pa: sc[0], pb: sc[1], winner: sc[0] >= sc[1] ? x.a : x.b, ph: true });
-}
 if (x.state === 'result') won[r] = x.winner;
 return x;
 });
 }
 function champion(a) {
-var gs = h2hGames(a), last = gs.filter(function (g) { return g.round === 'bf'; })[0] || gs.filter(function (g) { return g.round === 'f'; })[0];
+var gs = h2hGames(a), bf = gs.filter(function (g) { return g.round === 'bf'; })[0], last = bf && bf.state === 'result' ? bf : gs.filter(function (g) { return g.round === 'f'; })[0];
 if (!last || last.state !== 'result' || !last.winner || !team(last.winner)) return null;
 var k = last.winner, path = gs.filter(function (g) { return g.state === 'result' && (g.a === k || g.b === k); });
-return { a: a, k: k, T: team(k), path: path, ph: path.some(function (g) { return g.ph; }) };
+return { a: a, k: k, T: team(k), path: path, last: last, ph: path.some(function (g) { return g.ph; }) };
 }
 function champs() {
 var cs = [champion(S.award)].filter(Boolean); if (!cs.length) return '';
@@ -525,7 +520,7 @@ var me = g.a === c.k, o = team(me ? g.b : g.a), mine = me ? g.pa : g.pb;
 return '<li class="cp' + (g.ph ? ' ph' : '') + '"><span class="cp-r">' + RN[g.round] + '</span><span class="cp-o">v ' + e(o.year) + '</span><span class="cp-t">' + (/Timeless/i.test(o.label) ? 'Timeless' : '') + '</span>' +
 '<b>' + mine + '<small>%</small></b><span class="cp-s" aria-hidden="true"><i style="width:' + mine + '%"></i></span></li>';
 }).join('');
-var eds = {}; h2hGames(c.a).forEach(function (g) { if (g.a) eds[g.a] = 1; if (g.b) eds[g.b] = 1; });
+var eds = {}; h2hGames(c.a).forEach(function (g) { if (g.round === 'bf' && c.last.round !== 'bf') return; if (g.a) eds[g.a] = 1; if (g.b) eds[g.b] = 1; });
 var n = Object.keys(eds).length;
 return '<article class="champ" aria-label="' + e(who + '’s T7 Head-to-Head champions: the ' + kind + ' of ' + T.year + ', the best of ' + n + ' editions') + '">' + (c.ph ? '<span class="ex">Placeholder · dashed = imaginary result</span>' : '') +
 '<div class="ch-band"><div><span>' + who + '’s T7 Head-to-Head</span><b>Champions</b></div><img src="' + img('badge_outline_lg.png') + '" alt="" width="136" height="119" loading="lazy"></div>' +
