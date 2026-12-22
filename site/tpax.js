@@ -666,7 +666,7 @@ return '<li class="ed' + (i === (S.edIx || 0) ? ' on' : '') + '" data-ix="' + i 
 (t7.length ? '<div class="ed-t7"><div class="ed-t7-in"><div class="ed-tabs" role="group" aria-label="' + kind + ' of ' + ed.year + '">' + tabs + '</div><div class="ed-track"><div class="ed-strip">' + slides + '</div></div></div></div>' +
 '<button type="button" class="ed-go" data-eo data-label="' + e(label) + '" aria-expanded="' + open + '">' + (open ? 'Close' : e(label)) + '</button>' : '') + '</div></li>';
 }).join('');
-return '<section class="sec" id="tpx-legacy" aria-labelledby="tpx-road-h"><div class="wrap stack"><div><h2 class="h2" id="tpx-road-h">Road to TPA X</h2><span style="font-size:14px;color:#9aa0a6">' + n + ' editions · ' + D.hof.length + ' winners</span></div></div>' +
+return '<section class="sec" id="tpx-legacy" aria-labelledby="tpx-road-h"><div class="wrap stack"><div><h2 class="h2" id="tpx-road-h">Road to TPA X</h2><span style="font-size:14px;color:#9aa0a6">' + n + ' editions · ' + D.hof.filter(function (h) { return D.editions.some(function (x) { return x.year === h.year; }); }).length + ' winners</span></div></div>' +
 '<ul class="edrail' + (open ? ' open' : '') + '" aria-label="Editions">' + cards + '</ul></section>';
 }
 function edRail() {
@@ -797,17 +797,18 @@ card('https://wearwaterpolo.com/', 'ww-logo.svg', 'WearWaterpolo', 987, 249, 'Ou
 card('https://total-waterpolo.com/livescore-operator-for-totalscore/#tw-apply', 'ts-logo.png', 'TotalScore24', 640, 80, 'Sit poolside, log every goal as it happens and put your league on the map. Paid per match, in any country.', 'Apply for live scoring') +
 '</div></div></section>';
 }
-function hof() {
-var years = [], by = {};
-D.hof.forEach(function (h) { if (!by[h.year]) { by[h.year] = []; years.push(h.year); } by[h.year].push(h); });
+function hof(res) {
+var years = [], by = {}, now = +String(D.resultsDate || '9999').slice(0, 4);
+var list = D.hof.filter(function (h) { return res || h.year < now; });
+list.forEach(function (h) { if (!by[h.year]) { by[h.year] = []; years.push(h.year); } by[h.year].push(h); });
 var rail = years.map(function (y) {
 return '<li class="hy" data-year="' + y + '">' + by[y].map(function (h) {
-return h.banner ? '<div class="hb"><img class="banner" src="' + img('banners/' + h.img + '.webp') + '" alt="' + e(h.n + ', ' + h.year) + '" loading="lazy" decoding="async" width="132" height="396"></div>'
+return h.banner ? '<div class="hb"><img class="banner" src="' + (h.src || img('banners/' + h.img + '.webp')) + '" alt="' + e(h.n + ', ' + h.year) + '" loading="lazy" decoding="async" width="132" height="396"></div>'
 : '<div class="hb hp">' + photo('hof', h.img, true, h.n) + '<b>' + h.year + '</b><strong>' + e(h.n) + '</strong></div>';
 }).join('') + '</li>';
 }).join('');
 return '<section class="sec hofsec" id="tpx-hof" aria-labelledby="tpx-hof-h"><div class="hofscroll"><ul class="hofrail" aria-label="Winners by year">' + rail + '</ul></div>' +
-'<div class="wrap hofhead"><h2 class="h2" id="tpx-hof-h">Hall of Fame</h2><span class="hofn">' + D.hof.length + ' legends · ' + years.length + ' editions</span></div></section>';
+'<div class="wrap hofhead"><h2 class="h2" id="tpx-hof-h">Hall of Fame</h2><span class="hofn">' + list.length + ' legends · ' + years.length + ' editions</span></div></section>';
 }
 function hofReveal() {
 var sec = APP.querySelector('#tpx-hof'), items = APP.querySelectorAll('.hofrail .hb');
@@ -1164,8 +1165,8 @@ function hideTip() { if (TF) TF.classList.remove('show'); }
 function render() {
 var res = phase() === 'results';
 var html = nav() +
-(res ? opener() + standings() + total7s() + votesSection() + h2h() + how() + legacy() + partners() + hof() + follow(true)
-: heroVote() + how() + legacy() + h2h() + partners() + hof() + follow(false)) +
+(res ? opener() + standings() + total7s() + votesSection() + h2h() + how() + legacy() + partners() + hof(true) + follow(true)
+: heroVote() + how() + legacy() + h2h() + partners() + hof(false) + follow(false)) +
 (D.preview ? '<div class="notice">Preview · data from the award sheet on ' + e(day(D.updated)) + '. The ' + live().length + ' votes entered so far are shown as posted.</div>' : '');
 APP.innerHTML = html;
 startVideo();
