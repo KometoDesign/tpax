@@ -811,8 +811,14 @@ return '<section class="sec hofsec" id="tpx-hof" aria-labelledby="tpx-hof-h"><di
 '<div class="wrap hofhead"><h2 class="h2" id="tpx-hof-h">Hall of Fame</h2><span class="hofn">' + list.length + ' legends · ' + years.length + ' editions</span></div></section>';
 }
 function hofReveal() {
-var sec = APP.querySelector('#tpx-hof'), items = APP.querySelectorAll('.hofrail .hb');
+var sec = APP.querySelector('#tpx-hof'), items = [].slice.call(APP.querySelectorAll('.hofrail .hb')).reverse();
 if (!sec || !items.length) return;
+var rail = sec.querySelector('.hofscroll'), touched = false, toEnd = function () { if (!touched && rail) rail.scrollLeft = rail.scrollWidth; };
+if (rail) {
+['pointerdown', 'touchstart', 'wheel', 'keydown'].forEach(function (ev) { rail.addEventListener(ev, function (x) { if (ev !== 'wheel' || Math.abs(x.deltaX) > Math.abs(x.deltaY)) touched = true; }, { passive: true }); });
+toEnd(); requestAnimationFrame(toEnd);
+if ('ResizeObserver' in window) new ResizeObserver(toEnd).observe(rail);
+}
 var eager = function () { Array.prototype.forEach.call(items, function (it) { var im = it.querySelector('img'); if (im) im.loading = 'eager'; }); };
 var go = function () {
 eager(); var k = 0, step = reduced() ? 0 : 110;
